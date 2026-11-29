@@ -17,7 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=7">
+  <link rel="stylesheet" href="./styles.css?v=8">
+  <script src="./spa-booking.js" type="module"></script>
 </head>
 <body>
   <a href="#content" class="skip">본문 바로가기</a>
@@ -37,6 +38,7 @@
     <section class="shell page-intro" aria-labelledby="page-title">
       <h1 id="page-title">호치민 마사지와 스파</h1>
       <p>오 락 샤르네와 1군 동선을 기준으로 골랐습니다. 각 매장의 가격은 11월 30일에 확인한 1인 기준 베트남 동입니다.</p>
+      <div class="actions"><a class="button primary" href="#spa-booking">미리 예약하기</a><a class="button" href="#spa-plan">날짜별 코스</a></div>
     </section>
     <section class="shell book-panel trip-panel" aria-labelledby="popular-spa">
       <h2 id="popular-spa">여행자들이 자주 고르는 코스</h2>
@@ -51,13 +53,118 @@
     <section class="shell book-panel trip-panel" aria-labelledby="spa-plan">
       <h2 id="spa-plan">날짜별 마사지 일정</h2>
       <dl class="fare-body">
-        <div><dt><strong>12/13 일</strong></dt><dd>17:00 꾸인뉴 137 발 60분과 21:00 사이공 헤리티지 전신 60분. 공항에서 늦어지면 발 마사지 시각을 옮깁니다. 19:00 이후 호텔에 도착하면 첫날은 저녁부터 시작합니다.</dd></div>
-        <div><dt><strong>12/14 월</strong></dt><dd>11:45 미우미우 2호점 머리와 목 및 어깨 30분. 15:30 템플리프 전신 60분. 20:30 꾸인뉴 137 발 60분.</dd></div>
-        <div><dt><strong>12/15 화</strong></dt><dd>11:00 메 힐링 두피 45분과 19:40 깟목 스파 발 60분.</dd></div>
+        <div><dt><strong>12/13 일</strong></dt><dd><span data-booking-clock="quynh-arrival">17:00</span> 꾸인뉴 137 발 60분과 <span data-booking-clock="heritage">21:00</span> 사이공 헤리티지 전신 60분. 공항에서 늦어지면 발 마사지 시각을 옮깁니다. 19:00 이후 호텔에 도착하면 첫날은 저녁부터 시작합니다.</dd></div>
+        <div><dt><strong>12/14 월</strong></dt><dd><span data-booking-clock="miumiu">11:45</span> 미우미우 2호점 머리와 목 및 어깨 30분. <span data-booking-clock="temple-leaf">15:30</span> 템플리프 전신 60분. <span data-booking-clock="quynh-evening">20:30</span> 꾸인뉴 137 발 60분.</dd></div>
+        <div><dt><strong>12/15 화</strong></dt><dd><span data-booking-clock="me-healing">11:00</span> 메 힐링 두피 45분과 <span data-booking-clock="cat-moc">19:40</span> 깟목 스파 발 60분.</dd></div>
         <div><dt><strong>12/16 수</strong></dt><dd>07:45에 호텔에서 나와 국제선 T2로 이동합니다.</dd></div>
       </dl>
       <p class="data-note">가격이 공개된 다섯 코스는 두 사람 기준 총 3,778,000동부터입니다. 첫날과 둘째 날 꾸인뉴 발 마사지 가격은 접수할 때 확인합니다.</p>
       <div class="actions"><a href="./itinerary.html#day-1">12/13 일정</a><a href="./itinerary.html#day-2">12/14 일정</a><a href="./itinerary.html#day-3">12/15 일정</a></div>
+    </section>
+    <section class="shell book-panel trip-panel" id="spa-booking" aria-labelledby="spa-booking-title">
+      <h2 id="spa-booking-title">마사지 미리 예약하기</h2>
+      <p>두 사람 기준이며 시각은 호치민 현지 기준입니다. 영어 문구를 복사해 공식 예약 양식의 요청란이나 문의 채널에 붙여넣으세요. 매장에서 두 사람의 시각과 총액을 확인해 주면 예약이 확정됩니다. 이미 확정된 예약을 바꾸려면 매장에 직접 연락하세요.</p>
+      <p>첫날 17:00 꾸인뉴는 입국이 밀릴 수 있어 시간 변경이 가능한지 먼저 물어봅니다.</p>
+      <ul class="spa-booking-list">
+        <li id="booking-quynh-arrival" data-booking="quynh-arrival">
+          <h3><time datetime="2026-12-13T17:00:00+07:00">12/13 일 17:00</time> <span>꾸인뉴 137</span></h3>
+          <p>발 60분</p>
+          <div class="actions">
+            <a href="https://quynhnhu137.com/booking">공식 예약 양식</a>
+            <a href="tel:+842838217362">전화 문의</a>
+            <button class="button" type="button" data-copy-booking hidden>영어 문구 복사</button>
+          </div>
+          <details class="trip-options">
+            <summary>영어 문구 보기</summary>
+            <p lang="en">Hello! Could we book the 60-minute foot massage for two people at Quynh Nhu 137, 147–149 Ham Nghi on December 13, 2026 at 17:00 local time? We'd like to start together and share a room if possible. Please confirm availability and the total price for two. If our flight is delayed, can we move the appointment to a later time?</p>
+          </details>
+          <p class="booking-status" role="status"></p>
+        </li>
+        <li id="booking-heritage" data-booking="heritage">
+          <h3><time datetime="2026-12-13T21:00:00+07:00">12/13 일 21:00</time> <span>사이공 헤리티지</span></h3>
+          <p>골드 전신 60분</p>
+          <div class="actions">
+            <a href="https://saigonheritage.com/bookingonline.html">공식 예약 양식</a>
+            <a href="mailto:saigonheritage@gmail.com?subject=Spa%20booking%20for%20two%20on%20December%2013&amp;body=Hello%21%20Could%20we%20book%20the%2060-minute%20Gold%20Body%20Massage%20for%20two%20people%20at%20Saigon%20Heritage%20Spa%2C%2069%20Hai%20Ba%20Trung%20on%20December%2013%2C%202026%20at%2021%3A00%20local%20time%3F%20We%27d%20like%20to%20start%20together%20and%20share%20a%20room%20if%20possible.%20Please%20confirm%20availability%20and%20the%20total%20price%20for%20two.">이메일 문의</a>
+            <button class="button" type="button" data-copy-booking hidden>영어 문구 복사</button>
+          </div>
+          <details class="trip-options">
+            <summary>영어 문구 보기</summary>
+            <p lang="en">Hello! Could we book the 60-minute Gold Body Massage for two people at Saigon Heritage Spa, 69 Hai Ba Trung on December 13, 2026 at 21:00 local time? We'd like to start together and share a room if possible. Please confirm availability and the total price for two.</p>
+          </details>
+          <p class="booking-status" role="status"></p>
+        </li>
+        <li id="booking-miumiu" data-booking="miumiu">
+          <h3><time datetime="2026-12-14T11:45:00+07:00">12/14 월 11:45</time> <span>미우미우 2호점</span></h3>
+          <p>머리와 목 및 어깨 30분</p>
+          <div class="actions">
+            <a href="https://miumiuspa.com/booking">공식 예약</a>
+            <a href="mailto:miu2@miumiuspa.com?subject=Spa%20booking%20for%20two%20on%20December%2014&amp;body=Hello%21%20Could%20we%20book%20the%2030-minute%20Head-Neck-Shoulder%20treatment%20for%20two%20people%20at%20Miu%20Miu%20Spa%202%2C%202B%20Chu%20Manh%20Trinh%20on%20December%2014%2C%202026%20at%2011%3A45%20local%20time%3F%20We%27d%20like%20to%20start%20together%20and%20share%20a%20room%20if%20possible.%20Please%20confirm%20availability%20and%20the%20total%20price%20for%20two.">2호점 이메일 문의</a>
+            <button class="button" type="button" data-copy-booking hidden>영어 문구 복사</button>
+          </div>
+          <details class="trip-options">
+            <summary>영어 문구 보기</summary>
+            <p lang="en">Hello! Could we book the 30-minute Head-Neck-Shoulder treatment for two people at Miu Miu Spa 2, 2B Chu Manh Trinh on December 14, 2026 at 11:45 local time? We'd like to start together and share a room if possible. Please confirm availability and the total price for two.</p>
+          </details>
+          <p class="booking-status" role="status"></p>
+        </li>
+        <li id="booking-temple-leaf" data-booking="temple-leaf">
+          <h3><time datetime="2026-12-14T15:30:00+07:00">12/14 월 15:30</time> <span>템플리프</span></h3>
+          <p>파고다 전신 60분</p>
+          <div class="actions">
+            <a href="https://templeleafsauna.com/bookingonline.html">공식 예약 양식</a>
+            <a href="https://www.facebook.com/templeleafspasauna">공식 페이스북 문의</a>
+            <button class="button" type="button" data-copy-booking hidden>영어 문구 복사</button>
+          </div>
+          <details class="trip-options">
+            <summary>영어 문구 보기</summary>
+            <p lang="en">Hello! Could we book the 60-minute Pagoda Body Massage for two people at Temple Leaf Spa and Sauna, 32 Thai Van Lung on December 14, 2026 at 15:30 local time? We'd like to start together and share a room if possible. Please confirm availability and the total price for two. We need to finish by 16:30 to catch a boat.</p>
+          </details>
+          <p class="booking-status" role="status"></p>
+        </li>
+        <li id="booking-quynh-evening" data-booking="quynh-evening">
+          <h3><time datetime="2026-12-14T20:30:00+07:00">12/14 월 20:30</time> <span>꾸인뉴 137</span></h3>
+          <p>발 60분</p>
+          <div class="actions">
+            <a href="https://quynhnhu137.com/booking">공식 예약 양식</a>
+            <a href="tel:+842838217362">전화 문의</a>
+            <button class="button" type="button" data-copy-booking hidden>영어 문구 복사</button>
+          </div>
+          <details class="trip-options">
+            <summary>영어 문구 보기</summary>
+            <p lang="en">Hello! Could we book the 60-minute foot massage for two people at Quynh Nhu 137, 147–149 Ham Nghi on December 14, 2026 at 20:30 local time? We'd like to start together and share a room if possible. Please confirm availability and the total price for two.</p>
+          </details>
+          <p class="booking-status" role="status"></p>
+        </li>
+        <li id="booking-me-healing" data-booking="me-healing">
+          <h3><time datetime="2026-12-15T11:00:00+07:00">12/15 화 11:00</time> <span>메 힐링 떤딘점</span></h3>
+          <p>젠틀 헤드 스파 45분</p>
+          <div class="actions">
+            <a href="https://booksalon.kiotviet.vn/mehealingspa">온라인 예약</a>
+            <a href="https://wa.me/message/VNV3V6RMMI73N1">WhatsApp 문의</a>
+            <button class="button" type="button" data-copy-booking hidden>영어 문구 복사</button>
+          </div>
+          <details class="trip-options">
+            <summary>영어 문구 보기</summary>
+            <p lang="en">Hello! Could we book the 45-minute Gentle Head Spa for two people at Me Healing, 31 Nguyen Van Thu on December 15, 2026 at 11:00 local time? We'd like to start together and share a room if possible. Please confirm availability and the total price for two.</p>
+          </details>
+          <p class="booking-status" role="status"></p>
+        </li>
+        <li id="booking-cat-moc" data-booking="cat-moc">
+          <h3><time datetime="2026-12-15T19:40:00+07:00">12/15 화 19:40</time> <span>깟목 스파</span></h3>
+          <p>발 60분</p>
+          <div class="actions">
+            <a href="https://catmocspa.com/reservation/">공식 예약 양식</a>
+            <a href="https://wa.me/84903606993">WhatsApp 문의</a>
+            <button class="button" type="button" data-copy-booking hidden>영어 문구 복사</button>
+          </div>
+          <details class="trip-options">
+            <summary>영어 문구 보기</summary>
+            <p lang="en">Hello! Could we book the 60-minute Foot Therapy for two people at Cat Moc Spa, 63 Tran Dinh Xu on December 15, 2026 at 19:40 local time? We'd like to start together and share a room if possible. Please confirm availability and the total price for two.</p>
+          </details>
+          <p class="booking-status" role="status"></p>
+        </li>
+      </ul>
     </section>
     <section class="shell page-section" aria-labelledby="nearby-spas">
       <div class="section-heading"><h2 id="nearby-spas">일정에 넣은 곳</h2></div>
@@ -146,11 +253,6 @@
           <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Moc+Huong+Wellness+61+Xuan+Thuy+Ho+Chi+Minh">지도</a><a href="https://mochuongwellness.vn/vi/services/">공식 코스</a><a href="https://mochuongwellness.vn/vi/booking/">예약</a><a href="https://thewellfrog.com/vn/ho-chi-minh-city/moc-huong-spa-thao-dien">지점 후기</a></div>
         </article>
       </div>
-    </section>
-    <section class="shell page-section book-panel trip-panel" aria-labelledby="spa-booking">
-      <h2 id="spa-booking">두 명이 같이 받을 때</h2>
-      <p>문의할 때 날짜와 시각 및 코스명을 알려주고 두 명이 동시에 받을 수 있는지 확인합니다. 같은 방이 필요하면 아래 문장을 보여 줍니다.</p>
-      <p lang="en">Could we book two massages at the same time in the same room? What is the total price for two, including tax, service fees and tips?</p>
     </section>
   </main>
   <footer class="footer">

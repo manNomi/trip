@@ -1,15 +1,19 @@
+import { mountTripMap } from "./itinerary-map.js";
+
 const screens = Array.from(document.querySelectorAll(".trip-day"));
 const dateLinks = Array.from(document.querySelectorAll(".trip-dates a"));
 const tripClock = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Ho_Chi_Minh", dateStyle: "short" });
 const departureClock = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul", dateStyle: "short" });
 const outbound = new Date("2026-12-13T10:50:00+09:00");
+const tripMap = mountTripMap(showSchedule);
 
 function showSchedule() {
   const now = new Date();
   const localDate = (now < outbound ? departureClock : tripClock).format(now);
   const dateScreen = screens.find(screen => screen.dataset.date === localDate);
   const requestedScreen = screens.find(screen => "#" + screen.id === location.hash);
-  const active = requestedScreen || dateScreen || screens[0];
+  const mapScreen = location.hash === "#trip-route" && (dateScreen || screens.find(screen => screen.dataset.date));
+  const active = requestedScreen || mapScreen || dateScreen || screens[0];
 
   for (const screen of screens) {
     screen.hidden = screen !== active;
@@ -28,6 +32,8 @@ function showSchedule() {
     }
   }
 
+  tripMap.show(active);
+
   for (const link of dateLinks) {
     if (link.hash === "#" + active.id) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
@@ -41,12 +47,18 @@ for (const link of document.querySelectorAll("a[href^='#']")) {
   link.addEventListener("click", event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    if (screens.includes(destination)) {
+    const scheduleLink = screens.includes(destination) || destination === tripMap.panel;
+    if (scheduleLink) {
       if (location.hash !== link.hash) history.pushState(null, "", link.hash);
       showSchedule();
     }
-    destination.scrollIntoView();
-    destination.focus({ preventScroll: true });
+    if (scheduleLink && !tripMap.panel.hidden) {
+      tripMap.panel.scrollIntoView({ block: "start" });
+      tripMap.panel.querySelector("h2").focus({ preventScroll: true });
+    } else {
+      destination.scrollIntoView();
+      destination.focus({ preventScroll: true });
+    }
   });
 }
 
