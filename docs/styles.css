@@ -91,6 +91,13 @@ time, .money { font-variant-numeric: tabular-nums; }
 .destination-note { flex: 1; margin-top: 7px; color: var(--muted); font-size: 14px; }
 .destination-copy .actions { margin-top: 4px; }
 .destination-copy .text-link { font-size: 13px; }
+.travel-media-group + .travel-media-group { margin-top: 24px; }
+.travel-media-group h3 { margin-bottom: 12px; }
+.travel-video { color: var(--ink); text-decoration: none; }
+.travel-video:hover { border-color: var(--forest); }
+.travel-video .cover { aspect-ratio: 16 / 9; }
+.travel-video .destination-copy { padding-bottom: 14px; }
+.travel-video h4 { margin: 0; line-height: 1.35; }
 .destination-credits { margin-top: 20px; color: var(--muted); }
 .destination-credits summary { cursor: pointer; padding-block: 12px; }
 .destination-credits ul { padding-inline-start: 20px; }
