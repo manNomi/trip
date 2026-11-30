@@ -1,11 +1,11 @@
-import { mountTripMap } from "./itinerary-map.js";
+import { mountTripMap } from "./itinerary-map.js?v=2";
 
 const screens = Array.from(document.querySelectorAll(".trip-day"));
 const dateLinks = Array.from(document.querySelectorAll(".trip-dates a"));
 const tripClock = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Ho_Chi_Minh", dateStyle: "short" });
 const departureClock = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul", dateStyle: "short" });
 const outbound = new Date("2026-12-13T10:50:00+09:00");
-const tripMap = mountTripMap(showSchedule);
+const tripMap = mountTripMap();
 
 function showSchedule() {
   const now = new Date();
@@ -26,7 +26,7 @@ function showSchedule() {
       const next = planned.find(step => new Date(step.querySelector("time").dateTime) >= now);
       if (next) {
         next.setAttribute("aria-current", "step");
-        label.textContent = "다음 일정 " + next.querySelector("time").textContent + " " + next.querySelector("h3").textContent;
+        label.textContent = "다음 일정 " + next.querySelector("time").textContent + " " + next.querySelector(".trip-step-title").textContent;
         label.hidden = false;
       }
     }
@@ -40,6 +40,13 @@ function showSchedule() {
   }
 }
 
+function showLinkedSchedule() {
+  showSchedule();
+  if (location.hash === "#trip-route" && !tripMap.panel.hidden) {
+    tripMap.panel.open = true;
+  }
+}
+
 for (const link of document.querySelectorAll("a[href^='#']")) {
   const destination = document.getElementById(link.hash.slice(1));
   if (!destination) continue;
@@ -50,11 +57,11 @@ for (const link of document.querySelectorAll("a[href^='#']")) {
     const scheduleLink = screens.includes(destination) || destination === tripMap.panel;
     if (scheduleLink) {
       if (location.hash !== link.hash) history.pushState(null, "", link.hash);
-      showSchedule();
+      showLinkedSchedule();
     }
     if (scheduleLink && !tripMap.panel.hidden) {
       tripMap.panel.scrollIntoView({ block: "start" });
-      tripMap.panel.querySelector("h2").focus({ preventScroll: true });
+      tripMap.summary.focus({ preventScroll: true });
     } else {
       destination.scrollIntoView();
       destination.focus({ preventScroll: true });
@@ -62,7 +69,7 @@ for (const link of document.querySelectorAll("a[href^='#']")) {
   });
 }
 
-addEventListener("hashchange", showSchedule);
+addEventListener("hashchange", showLinkedSchedule);
 addEventListener("pageshow", showSchedule);
 setInterval(showSchedule, 60_000);
-showSchedule();
+showLinkedSchedule();

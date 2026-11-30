@@ -17,10 +17,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=8">
+  <link rel="stylesheet" href="./styles.css?v=9">
   <script src="./checklist.js?v=2" defer></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@10.11.0/ol.css">
-  <script src="./itinerary.js?v=2" type="module"></script>
+  <script src="./itinerary.js?v=3" type="module"></script>
 </head>
 <body>
   <a href="#content" class="skip">본문 바로가기</a>
@@ -55,17 +55,15 @@
         <a class="chip" href="#day-3">12/15 화</a>
         <a class="chip" href="#day-4">12/16 수</a>
       </nav>
-      <section class="trip-route" id="trip-route" aria-labelledby="trip-route-title" hidden>
-        <header class="trip-route-head">
-          <div>
-            <h2 id="trip-route-title" tabindex="-1">방문 동선</h2>
-            <p data-route-date></p>
-          </div>
-          <div class="actions">
-            <button type="button" class="button" data-route-fit>전체 지도</button>
-            <button type="button" class="button" data-route-timeline>시간표로</button>
-          </div>
-        </header>
+      <details class="trip-route" id="trip-route" hidden>
+        <summary class="trip-route-head">
+          <span class="trip-route-label">방문 지도</span>
+          <span data-route-date></span>
+        </summary>
+        <div class="trip-route-tools actions">
+          <button type="button" class="button" data-route-fit>전체 지도</button>
+          <button type="button" class="button" data-route-timeline>일정 보기</button>
+        </div>
         <div class="trip-route-body">
           <div class="trip-route-map">
             <div id="walk-map" tabindex="0" aria-label="호치민 동선 지도"></div>
@@ -74,36 +72,18 @@
           <div class="trip-route-sidebar">
             <h3 class="sr-only">방문 장소</h3>
             <ol class="trip-route-stops" data-route-stops></ol>
-            <div class="trip-route-selection" data-route-selection hidden>
-              <div class="actions">
-                <a class="text-link" data-route-directions>길찾기</a>
-                <a class="text-link" data-route-booking hidden>이 시간으로 예약</a>
-              </div>
-              <form data-route-edit hidden>
-                <div class="trip-route-time">
-                  <label for="trip-edit-time">방문 시각</label>
-                  <input type="time" id="trip-edit-time" required>
-                  <button class="button primary" type="submit">저장</button>
-                </div>
-                <div class="actions">
-                  <button class="button" type="button" data-route-before>앞으로</button>
-                  <button class="button" type="button" data-route-after>뒤로</button>
-                </div>
-              </form>
+            <div class="trip-route-selection actions" data-route-selection hidden>
+              <button type="button" class="button" data-route-details>일정 상세 보기</button>
+              <a class="text-link" data-route-directions>길찾기</a>
+              <a class="text-link" data-route-booking hidden>예약하기</a>
             </div>
           </div>
         </div>
-        <footer class="trip-route-footer">
-          <p>점선은 방문 순서를 보여줘요. 장소를 골라 길찾기를 열거나 시각을 바꿀 수 있어요. 변경은 이 기기에 저장돼요.</p>
-          <button class="text-link" type="button" data-route-reset hidden>이 날짜 일정 되돌리기</button>
-          <p data-route-status role="status"></p>
-        </footer>
-      </section>
+      </details>
       <section class="trip-day" id="packing" aria-labelledby="packing-title">
         <header class="trip-lead">
           <h2 id="packing-title">출발 전 준비</h2>
           <p class="milestone">12월 13일 07:50까지 인천공항 T1 도착</p>
-          <p>준비는 아래 순서대로 진행합니다.</p>
           <p class="next-status" id="next-preparation" hidden></p>
         </header>
         <div class="book-panel trip-panel">
@@ -155,112 +135,163 @@
           </div>
         </div>
       </section>
-      <section class="trip-day" id="day-1" data-edit-from="14:20" data-date="2026-12-13" aria-labelledby="day-1-title">
+      <section class="trip-day" id="day-1" data-date="2026-12-13" aria-labelledby="day-1-title">
         <header class="trip-lead">
           <h2 id="day-1-title">인천 출발과 1군 저녁 산책</h2>
           <p class="milestone">인천 T1에 07:50까지 도착</p>
           <p>인천에서는 한국 시각을 씁니다. 호치민 도착부터는 베트남 시각입니다.</p>
           <p class="next-status" data-next-label hidden></p>
         </header>
-        <div class="book-panel trip-panel">
-          <h3>시간순으로 따라가기</h3>
+        <div class="book-panel trip-panel trip-schedule">
           <ol class="trip-steps">
             <li>
-              <div class="trip-clock"><time datetime="2026-12-13T05:49:00+09:00">05:49</time><small>한국</small></div>
-              <div>
-                <h3>사당 출발은 6016번</h3>
-                <p>낙성대에서는 택시로 사당역 11번 출구 앞 방배경찰서 정류장(22763)에 05:35까지 갑니다. 05:49 편을 놓치면 06:19 편의 T1 도착 예상을 확인하고 07:50을 넘기면 택시로 전환합니다.</p>
-                <div class="actions"><a href="https://www.airportlimousine.co.kr/sub/sub01.php?cat_no=22">6016 운수사 시간표</a></div>
-              </div>
+              <details class="trip-step" name="trip-day-1">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-13T05:49:00+09:00">05:49</time><small>한국</small></span>
+                  <span class="trip-step-title">사당 출발은 6016번</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>낙성대에서는 택시로 사당역 11번 출구 앞 방배경찰서 정류장(22763)에 05:35까지 갑니다. 05:49 편을 놓치면 06:19 편의 T1 도착 예상을 확인하고 07:50을 넘기면 택시로 전환합니다.</p>
+                  <div class="actions"><a href="https://www.airportlimousine.co.kr/sub/sub01.php?cat_no=22">6016 운수사 시간표</a></div>
+                </div>
+              </details>
             </li>
             <li>
-              <div class="trip-clock"><time datetime="2026-12-13T06:21:00+09:00">06:21</time><small>한국</small></div>
-              <div>
-                <h3>복정 출발은 장지역에서 6600번</h3>
-                <p>복정역에서 8호선으로 한 정거장. 장지역 2번 출구 정류장(24442)에 06:05까지 도착합니다. 일찍 가려면 택시로 장지역에 가서 05:21 편을 탑니다. 06:21 편을 놓치면 택시로 T1에 바로 갑니다.</p>
-                <div class="actions"><a href="https://www.seoulairbus.com/timetableAll/7/0">6600 운수사 시간표</a></div>
-              </div>
+              <details class="trip-step" name="trip-day-1">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-13T06:21:00+09:00">06:21</time><small>한국</small></span>
+                  <span class="trip-step-title">복정 출발은 장지역에서 6600번</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>복정역에서 8호선으로 한 정거장. 장지역 2번 출구 정류장(24442)에 06:05까지 도착합니다. 일찍 가려면 택시로 장지역에 가서 05:21 편을 탑니다. 06:21 편을 놓치면 택시로 T1에 바로 갑니다.</p>
+                  <div class="actions"><a href="https://www.seoulairbus.com/timetableAll/7/0">6600 운수사 시간표</a></div>
+                </div>
+              </details>
             </li>
             <li data-next>
-              <div class="trip-clock"><time datetime="2026-12-13T07:50:00+09:00">07:50</time><small>한국</small></div>
-              <div>
-                <h3>인천 T1 도착, 비엣젯 카운터로</h3>
-                <p>출발 전광판에서 VJ863 카운터를 찾습니다. 여권과 왕복 항공권을 꺼내고 짐을 부친 뒤 보안검색과 출국심사를 통과합니다. 탑승구 변경을 확인하고 10:00까지 탑승구 도착을 목표로 합니다.</p>
-                <div class="actions"><a href="https://www.airport.kr/ap_ko/881/subview.do">인천공항 터미널 안내</a></div>
-              </div>
+              <details class="trip-step" name="trip-day-1">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-13T07:50:00+09:00">07:50</time><small>한국</small></span>
+                  <span class="trip-step-title">인천 T1 도착, 비엣젯 카운터로</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>출발 전광판에서 VJ863 카운터를 찾습니다. 여권과 왕복 항공권을 꺼내고 짐을 부친 뒤 보안검색과 출국심사를 통과합니다. 탑승구 변경을 확인하고 10:00까지 탑승구 도착을 목표로 합니다.</p>
+                  <div class="actions"><a href="https://www.airport.kr/ap_ko/881/subview.do">인천공항 터미널 안내</a></div>
+                </div>
+              </details>
             </li>
             <li data-next>
-              <div class="trip-clock"><time datetime="2026-12-13T10:50:00+09:00">10:50</time><small>한국</small></div>
-              <div><h3>VJ863 인천 출발</h3><p>호치민 도착 예정은 14:20 현지 시각입니다.</p></div>
+              <details class="trip-step" name="trip-day-1">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-13T10:50:00+09:00">10:50</time><small>한국</small></span>
+                  <span class="trip-step-title">VJ863 인천 출발</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>호치민 도착 예정은 14:20 현지 시각입니다.</p>
+                </div>
+              </details>
             </li>
             <li data-next data-places="sgn">
-              <div class="trip-clock"><time datetime="2026-12-13T14:20:00+07:00">14:20</time><small>베트남</small></div>
-              <div>
-                <h3>호치민 T2에서 입국 후 GrabCar</h3>
-                <p>여권과 입국신고 QR 제시 → 수하물 수령 → 세관 → eSIM 데이터 연결 → GrabCar 호출. 앱이 지정한 탑승 위치로 가서 차량 번호를 맞춰 봅니다.</p>
-                <p class="meta">데이터가 안 되면 공항 Wi-Fi를 먼저 시도합니다. 호출이 안 되면 공항 공식 택시 카운터에 아래 목적지를 보여 줍니다.</p>
-                <p class="trip-address" lang="vi">Âu Lạc Charner, 87-89-91 Hồ Tùng Mậu</p>
-                <div class="actions">
-                  <a href="https://www.grab.com/global/airport-rides/tan-son-nhat-international-airport/">Grab 승차 안내</a>
-                  <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Tan+Son+Nhat+Airport+International+Terminal+T2&amp;destination=Au+Lac+Charner+87+Ho+Tung+Mau&amp;travelmode=driving">공항에서 숙소까지</a>
+              <details class="trip-step" name="trip-day-1">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-13T14:20:00+07:00">14:20</time><small>베트남</small></span>
+                  <span class="trip-step-title">호치민 T2에서 입국 후 GrabCar</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>여권과 입국신고 QR 제시 → 수하물 수령 → 세관 → eSIM 데이터 연결 → GrabCar 호출. 앱이 지정한 탑승 위치로 가서 차량 번호를 맞춰 봅니다.</p>
+                  <p class="meta">데이터가 안 되면 공항 Wi-Fi를 먼저 시도합니다. 호출이 안 되면 공항 공식 택시 카운터에 아래 목적지를 보여 줍니다.</p>
+                  <p class="trip-address" lang="vi">Âu Lạc Charner, 87-89-91 Hồ Tùng Mậu</p>
+                  <div class="actions">
+                    <a href="https://www.grab.com/global/airport-rides/tan-son-nhat-international-airport/">Grab 승차 안내</a>
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Tan+Son+Nhat+Airport+International+Terminal+T2&amp;destination=Au+Lac+Charner+87+Ho+Tung+Mau&amp;travelmode=driving">공항에서 숙소까지</a>
+                  </div>
                 </div>
-              </div>
+              </details>
             </li>
-            <li data-next data-places="hotel" data-edit="day1-hotel">
-              <div class="trip-clock"><time datetime="2026-12-13T15:00:00+07:00">15:00</time></div>
-              <div>
-                <h3>호텔에 도착해 짐 맡기기</h3>
-                <p>15:00은 도착 희망 시각입니다. 입국심사와 수하물 수령에 시간이 걸리면 늦어질 수 있습니다. 객실 준비 전이면 짐부터 맡깁니다.</p>
-                <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Au+Lac+Charner+87+Ho+Tung+Mau+Ho+Chi+Minh">오 락 샤르네 지도</a></div>
-              </div>
+            <li data-next data-places="hotel">
+              <details class="trip-step" name="trip-day-1">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-13T15:00:00+07:00">15:00</time></span>
+                  <span class="trip-step-title">호텔에 도착해 짐 맡기기</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>오 락 샤르네는 응우옌후에 보행자거리와 사이공강이 가까운 1군 숙소입니다.</p>
+                  <p>15:00은 도착 희망 시각입니다. 입국심사와 수하물 수령에 시간이 걸리면 늦어질 수 있습니다. 객실 준비 전이면 짐부터 맡깁니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Au+Lac+Charner+87+Ho+Tung+Mau+Ho+Chi+Minh">오 락 샤르네 지도</a><a href="./hotels.html#charner">객실과 수영장 사진</a></div>
+                </div>
+              </details>
             </li>
-            <li data-next data-places="pho-ha" data-edit="day1-lunch">
-              <div class="trip-clock"><time datetime="2026-12-13T16:00:00+07:00">16:00</time></div>
-              <div>
-                <h3>포하에서 늦은 점심</h3>
-                <p>숙소 근처 19 Hải Triều에서 닭고기 쌀국수를 먹습니다.</p>
-                <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Pho+Ha+19+Hai+Trieu+Ho+Chi+Minh">포하 지도</a></div>
-              </div>
+            <li data-next data-places="pho-ha">
+              <details class="trip-step" name="trip-day-1">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-13T16:00:00+07:00">16:00</time></span>
+                  <span class="trip-step-title">포하에서 늦은 점심</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>포하는 호텔 근처 19 Hải Triều에 있는 쌀국수집입니다. 저녁 전에 가볍게 닭고기 쌀국수를 먹기 좋습니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Pho+Ha+19+Hai+Trieu+Ho+Chi+Minh">포하 지도</a></div>
+                </div>
+              </details>
             </li>
-            <li data-next data-places="quynh" data-edit="quynh-arrival">
-              <div class="trip-clock"><time datetime="2026-12-13T17:00:00+07:00">17:00</time></div>
-              <div>
-                <h3>꾸인뉴 137에서 발 마사지</h3>
-                <p>147-149 Hàm Nghi에서 발 60분을 받습니다. 접수할 때 두 명이 같이 받을 수 있는지와 팁을 포함한 총액을 확인합니다.</p>
-                <div class="actions"><a href="./spas.html#booking-quynh-arrival">이 시간으로 예약</a><a href="./spas.html#quynh-nhu">꾸인뉴 137과 지도</a></div>
-              </div>
+            <li data-next data-places="quynh">
+              <details class="trip-step" name="trip-day-1">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-13T17:00:00+07:00">17:00</time></span>
+                  <span class="trip-step-title">꾸인뉴 137에서 발 마사지</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>꾸인뉴 137은 발 마사지로 들르는 곳입니다. 상호의 137과 달리 함응이점 주소는 147-149 Hàm Nghi입니다. 발 코스는 60분입니다. 접수할 때 두 명이 같이 받을 수 있는지와 팁을 포함한 총액을 확인합니다.</p>
+                  <div class="actions"><a href="./spas.html#booking-quynh-arrival">이 시간으로 예약</a><a href="./spas.html#quynh-nhu">꾸인뉴 137과 지도</a></div>
+                </div>
+              </details>
             </li>
-            <li data-next data-places="arabica" data-edit="day1-cafe">
-              <div class="trip-clock"><time datetime="2026-12-13T18:00:00+07:00">18:00</time></div>
-              <div>
-                <h3>카페 아파트의 % 아라비카와 응우옌후에</h3>
-                <p>42 Nguyễn Huệ의 카페 아파트 4층 41호에서 교토라테를 마십니다. 인기 사진 장소인 건물 외관도 같은 거리에서 찍을 수 있습니다. 시간이 빠듯하면 광장에서 사진만 찍고 저녁으로 갑니다.</p>
-                <div class="actions"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Au+Lac+Charner+87+Ho+Tung+Mau+Ho+Chi+Minh&amp;destination=42+Nguyen+Hue+The+Cafe+Apartments+Ho+Chi+Minh&amp;travelmode=walking">숙소에서 카페 아파트까지</a><a href="https://arabica.com/en/location/arabica-ho-chi-minh-city-cafe-apartment/">% 아라비카 공식 지점</a><a href="https://tabi.place/place/uwsiD0PO9zPaDlFHMSyt">카페 아파트 방문 영상</a></div>
-              </div>
+            <li data-next data-places="arabica">
+              <details class="trip-step" name="trip-day-1">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-13T18:00:00+07:00">18:00</time></span>
+                  <span class="trip-step-title">카페 아파트의 % 아라비카와 응우옌후에</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>옛 아파트에 카페들이 들어선 42 Nguyễn Huệ의 카페 아파트에 들릅니다. 베트남 첫 % 아라비카 매장은 4층 41호에 있습니다. 교토라테를 마시고 보행자거리에서 건물 외관을 찍습니다. 시간이 빠듯하면 광장에서 사진만 찍고 저녁으로 갑니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Au+Lac+Charner+87+Ho+Tung+Mau+Ho+Chi+Minh&amp;destination=42+Nguyen+Hue+The+Cafe+Apartments+Ho+Chi+Minh&amp;travelmode=walking">숙소에서 카페 아파트까지</a><a href="https://arabica.com/en/location/arabica-ho-chi-minh-city-cafe-apartment/">% 아라비카 공식 지점</a><a href="https://tabi.place/place/uwsiD0PO9zPaDlFHMSyt">카페 아파트 방문 영상</a></div>
+                </div>
+              </details>
             </li>
-            <li data-next data-places="ngon" data-edit="day1-dinner">
-              <div class="trip-clock"><time datetime="2026-12-13T19:00:00+07:00">19:00</time></div>
-              <div>
-                <h3>꽌안응온에서 저녁</h3>
-                <p>160 Pasteur의 정원이 있는 베트남 식당에서 반쎄오와 쌀국수를 나눠 먹습니다. 식사 후에는 응우옌후에를 따라 박당 강변으로 내려갑니다.</p>
-                <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Quan+An+Ngon+160+Pasteur+Ho+Chi+Minh">저녁 식당 지도</a><a href="https://nhahangngon.com.vn/?lang=en">공식 메뉴와 예약</a></div>
-              </div>
+            <li data-next data-places="ngon">
+              <details class="trip-step" name="trip-day-1">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-13T19:00:00+07:00">19:00</time></span>
+                  <span class="trip-step-title">꽌안응온에서 저녁</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>160 Pasteur의 정원이 있는 베트남 식당에서 반쎄오와 쌀국수를 나눠 먹습니다. 식사 후에는 응우옌후에를 따라 박당 강변으로 내려갑니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Quan+An+Ngon+160+Pasteur+Ho+Chi+Minh">저녁 식당 지도</a><a href="https://nhahangngon.com.vn/?lang=en">공식 메뉴와 예약</a></div>
+                </div>
+              </details>
             </li>
-            <li data-next data-places="bach-dang" data-edit="day1-river">
-              <div class="trip-clock"><time datetime="2026-12-13T20:00:00+07:00">20:00</time></div>
-              <div>
-                <h3>저녁 먹고 박당 강변 산책</h3>
-                <p>박당 강변에서 야경을 보고 마사지숍으로 이동합니다.</p>
-                <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bach+Dang+Waterbus+Station+10B+Ton+Duc+Thang+Ho+Chi+Minh">박당 강변 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Bach+Dang+Waterbus+Station+10B+Ton+Duc+Thang+Ho+Chi+Minh&amp;destination=Saigon+Heritage+Spa+69+Hai+Ba+Trung+Ho+Chi+Minh&amp;travelmode=walking">박당에서 마사지숍까지</a></div>
-              </div>
+            <li data-next data-places="bach-dang">
+              <details class="trip-step" name="trip-day-1">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-13T20:00:00+07:00">20:00</time></span>
+                  <span class="trip-step-title">저녁 먹고 박당 강변 산책</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>박당은 사이공강 산책로와 워터버스 부두가 붙어 있는 곳입니다. 강 건너 투티엠 불빛을 보고 마사지숍으로 걸어갑니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bach+Dang+Waterbus+Station+10B+Ton+Duc+Thang+Ho+Chi+Minh">박당 강변 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Bach+Dang+Waterbus+Station+10B+Ton+Duc+Thang+Ho+Chi+Minh&amp;destination=Saigon+Heritage+Spa+69+Hai+Ba+Trung+Ho+Chi+Minh&amp;travelmode=walking">박당에서 마사지숍까지</a></div>
+                </div>
+              </details>
             </li>
-            <li data-next data-places="heritage" data-edit="heritage">
-              <div class="trip-clock"><time datetime="2026-12-13T21:00:00+07:00">21:00</time></div>
-              <div>
-                <h3>사이공 헤리티지에서 전신 60분</h3>
-                <p>69 Hai Bà Trưng. 골드 전신은 1인 520,000동입니다. 두 사람이 21:00에 시작할 수 있는지 예약할 때 확인합니다.</p>
-                <div class="actions"><a href="./spas.html#booking-heritage">이 시간으로 예약</a><a href="./spas.html#heritage">사이공 헤리티지 메뉴와 예약</a></div>
-              </div>
+            <li data-next data-places="heritage">
+              <details class="trip-step" name="trip-day-1">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-13T21:00:00+07:00">21:00</time></span>
+                  <span class="trip-step-title">사이공 헤리티지에서 전신 60분</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>69 Hai Bà Trưng에 있는 스파입니다. 따뜻한 돌과 코코넛 오일을 쓰는 골드 전신 60분은 팁과 서비스료를 포함해 1인 520,000동입니다. 두 사람이 21:00에 시작할 수 있는지 예약할 때 확인합니다.</p>
+                  <div class="actions"><a href="./spas.html#booking-heritage">이 시간으로 예약</a><a href="./spas.html#heritage">사이공 헤리티지 메뉴와 예약</a></div>
+                </div>
+              </details>
             </li>
           </ol>
         </div>
@@ -273,109 +304,155 @@
           <div class="actions"><a href="./places.html#skydeck">사이공 스카이덱</a><a href="#day-2">다음 날 투티엠 워터버스 일정</a></div>
         </details>
       </section>
-      <section class="trip-day" id="day-2" data-edit-from="09:30" data-date="2026-12-14" aria-labelledby="day-2-title">
+      <section class="trip-day" id="day-2" data-date="2026-12-14" aria-labelledby="day-2-title">
         <header class="trip-lead">
           <h2 id="day-2-title">1군 산책과 투티엠 강변 야경</h2>
           <p class="milestone">17:10 배를 타려면 16:50까지 박당 부두 도착</p>
-          <p>조식부터 밤 발 마사지까지 순서대로 따라갑니다. 표시 시각은 이동과 예약에 참고할 기준입니다.</p>
           <p class="next-status" data-next-label hidden></p>
         </header>
-        <div class="book-panel trip-panel">
-          <h3>시간순으로 따라가기</h3>
+        <div class="book-panel trip-panel trip-schedule">
           <ol class="trip-steps">
             <li data-next data-places="hotel">
-              <div class="trip-clock"><time datetime="2026-12-14T08:30:00+07:00">08:30</time></div>
-              <div>
-                <h3>호텔에서 조식</h3>
-                <p>숙소에서 아침을 먹습니다.</p>
-              </div>
+              <details class="trip-step" name="trip-day-2">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-14T08:30:00+07:00">08:30</time></span>
+                  <span class="trip-step-title">호텔에서 조식</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>숙소에서 아침을 먹습니다.</p>
+                </div>
+              </details>
             </li>
             <li data-next>
-              <div class="trip-clock"><time datetime="2026-12-14T09:30:00+07:00">09:30</time></div>
-              <div>
-                <h3>준비하고 나가기</h3>
-                <p>호텔에서 준비한 뒤 편하게 걸을 신발을 신고 나갑니다.</p>
-              </div>
+              <details class="trip-step" name="trip-day-2">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-14T09:30:00+07:00">09:30</time></span>
+                  <span class="trip-step-title">준비하고 나가기</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>호텔에서 준비한 뒤 편하게 걸을 신발을 신고 나갑니다.</p>
+                </div>
+              </details>
             </li>
-            <li data-next data-places="ben-thanh palace" data-edit="day2-morning">
-              <div class="trip-clock"><time datetime="2026-12-14T10:00:00+07:00">10:00</time></div>
-              <div>
-                <h3>벤탄시장과 통일궁</h3>
-                <p>벤탄시장을 짧게 둘러보고 통일궁을 관람합니다.</p>
-                <div class="actions"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Au+Lac+Charner+87+Ho+Tung+Mau+Ho+Chi+Minh&amp;destination=Independence+Palace+135+Nam+Ky+Khoi+Nghia+Ho+Chi+Minh&amp;travelmode=walking&amp;waypoints=Ben+Thanh+Market+Ho+Chi+Minh">오전 도보 길찾기</a><a href="https://dinhdoclap.gov.vn/en/visiting-hours/">통일궁 관람 안내</a></div>
-              </div>
+            <li data-next data-places="ben-thanh palace">
+              <details class="trip-step" name="trip-day-2">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-14T10:00:00+07:00">10:00</time></span>
+                  <span class="trip-step-title">벤탄시장과 통일궁</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>벤탄시장은 먹거리와 기념품을 한곳에서 볼 수 있는 시장입니다. 통일궁은 옛 남베트남 대통령 관저로 쓰였던 곳입니다. 시장을 짧게 둘러보고 궁 내부의 회의실을 봅니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Au+Lac+Charner+87+Ho+Tung+Mau+Ho+Chi+Minh&amp;destination=Independence+Palace+135+Nam+Ky+Khoi+Nghia+Ho+Chi+Minh&amp;travelmode=walking&amp;waypoints=Ben+Thanh+Market+Ho+Chi+Minh">오전 도보 길찾기</a><a href="https://dinhdoclap.gov.vn/en/visiting-hours/">통일궁 관람 안내</a><a href="https://vietnam.travel/things-to-do/7-must-see-attractions-hcmc/">베트남 관광청 소개</a></div>
+                </div>
+              </details>
             </li>
-            <li data-next data-places="miu-miu" data-edit="miumiu">
-              <div class="trip-clock"><time datetime="2026-12-14T11:45:00+07:00">11:45</time></div>
-              <div>
-                <h3>미우미우 2호점에서 머리와 목 및 어깨 30분</h3>
-                <p>2B Chu Mạnh Trinh에서 머리와 목 및 어깨를 가볍게 받습니다. 공식 메뉴 기준 1인 300,000동입니다.</p>
-                <div class="actions"><a href="./spas.html#booking-miumiu">이 시간으로 예약</a><a href="./spas.html#miumiu">미우미우 2호점과 예약</a><a href="https://miumiuspa.com/feature-12/dich-vu-nhanh">30분 코스 메뉴</a></div>
-              </div>
+            <li data-next data-places="miu-miu">
+              <details class="trip-step" name="trip-day-2">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-14T11:45:00+07:00">11:45</time></span>
+                  <span class="trip-step-title">미우미우 2호점에서 머리와 목 및 어깨 30분</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>2B Chu Mạnh Trinh의 미우미우 2호점은 짧은 코스가 있어 관광 사이에 들르기 좋습니다. 머리와 목 및 어깨 위주로 30분을 받습니다. 공식 메뉴 기준 1인 300,000동입니다.</p>
+                  <div class="actions"><a href="./spas.html#booking-miumiu">이 시간으로 예약</a><a href="./spas.html#miumiu">미우미우 2호점과 예약</a><a href="https://miumiuspa.com/feature-12/dich-vu-nhanh">30분 코스 메뉴</a></div>
+                </div>
+              </details>
             </li>
-            <li data-next data-places="bep-me-in" data-edit="day2-lunch">
-              <div class="trip-clock"><time datetime="2026-12-14T12:30:00+07:00">12:30</time></div>
-              <div>
-                <h3>벱 메 인에서 점심</h3>
-                <p>벤탄시장 옆 136/9 Lê Thánh Tôn 골목의 미쉐린 가이드 식당입니다. 새우와 돼지고기 반쎄오에 코코넛 볶음밥을 나눠 먹습니다. 대기가 길면 벤탄시장 식당 구역에서 먹습니다.</p>
-                <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bep+Me+In+136%2F9+Le+Thanh+Ton+Ho+Chi+Minh">점심 식당 지도</a><a href="https://guide.michelin.com/en/ho-chi-minh/ho-chi-minh_2978179/restaurant/bep-me-in-le-thanh-ton">미쉐린 가이드</a></div>
-              </div>
+            <li data-next data-places="bep-me-in">
+              <details class="trip-step" name="trip-day-2">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-14T12:30:00+07:00">12:30</time></span>
+                  <span class="trip-step-title">벱 메 인에서 점심</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>벤탄시장 옆 136/9 Lê Thánh Tôn 골목의 미쉐린 가이드 식당입니다. 새우와 돼지고기 반쎄오에 코코넛 볶음밥을 나눠 먹습니다. 대기가 길면 벤탄시장 식당 구역에서 먹습니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bep+Me+In+136%2F9+Le+Thanh+Ton+Ho+Chi+Minh">점심 식당 지도</a><a href="https://guide.michelin.com/en/ho-chi-minh/ho-chi-minh_2978179/restaurant/bep-me-in-le-thanh-ton">미쉐린 가이드</a></div>
+                </div>
+              </details>
             </li>
-            <li data-next data-places="fine-arts" data-edit="day2-museum">
-              <div class="trip-clock"><time datetime="2026-12-14T13:30:00+07:00">13:30</time></div>
-              <div>
-                <h3>시립미술관</h3>
-                <p>97A Phó Đức Chính에서 노란 외벽과 아치 복도를 봅니다. 도시 역사가 더 궁금하면 호치민시 박물관으로 바꿉니다.</p>
-                <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ho+Chi+Minh+City+Museum+of+Fine+Arts+97A+Pho+Duc+Chinh+Ho+Chi+Minh">시립미술관 지도</a><a href="https://www.instagram.com/p/CwfQYp0pIck/">미술관 사진</a></div>
-              </div>
+            <li data-next data-places="fine-arts">
+              <details class="trip-step" name="trip-day-2">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-14T13:30:00+07:00">13:30</time></span>
+                  <span class="trip-step-title">시립미술관</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>시립미술관은 베트남 회화와 조각을 전시하는 곳입니다. 97A Phó Đức Chính에서 작품을 보고 노란 외벽과 아치 복도도 둘러봅니다. 도시 역사가 더 궁금하면 호치민시 박물관으로 바꿉니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ho+Chi+Minh+City+Museum+of+Fine+Arts+97A+Pho+Duc+Chinh+Ho+Chi+Minh">시립미술관 지도</a><a href="https://visithcmc.vn/the-ho-chi-minh-city-fine-arts-museum-enchanting-beauty-captivating-hearts/">미술관 소개</a><a href="https://www.instagram.com/p/CwfQYp0pIck/">미술관 사진</a></div>
+                </div>
+              </details>
             </li>
-            <li data-next data-places="okkio" data-edit="day2-cafe">
-              <div class="trip-clock"><time datetime="2026-12-14T14:05:00+07:00">14:05</time></div>
-              <div>
-                <h3>오끼오 시립미술관점에서 커피</h3>
-                <p>미술관과 같은 97A Phó Đức Chính에 있는 지점입니다. 전시를 보고 바로 들러 코코넛 커피를 마십니다. 오후 동선이 밀리면 테이크아웃으로 주문합니다.</p>
-                <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=OKKIO+Caffe+Fine+Arts+Museum+97A+Pho+Duc+Chinh+Ho+Chi+Minh">오끼오 미술관점 지도</a><a href="https://www.instagram.com/okkiocaffe/">오끼오 인스타그램</a><a href="https://www.aseankorea.org/travel/board/31/57706/board_view.do?bcstIdx2=54&amp;bdNoticeYn=N&amp;bdOpenYn=Y&amp;listType=list&amp;pageSize=9&amp;viewYn=Y">한아세안센터 카페 소개</a></div>
-              </div>
+            <li data-next data-places="okkio">
+              <details class="trip-step" name="trip-day-2">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-14T14:05:00+07:00">14:05</time></span>
+                  <span class="trip-step-title">오끼오 시립미술관점에서 커피</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>미술관과 같은 97A Phó Đức Chính에 있는 지점입니다. 전시를 보고 바로 들러 코코넛 커피를 마십니다. 오후 동선이 밀리면 테이크아웃으로 주문합니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=OKKIO+Caffe+Fine+Arts+Museum+97A+Pho+Duc+Chinh+Ho+Chi+Minh">오끼오 미술관점 지도</a><a href="https://www.instagram.com/okkiocaffe/">오끼오 인스타그램</a><a href="https://www.aseankorea.org/travel/board/31/57706/board_view.do?bcstIdx2=54&amp;bdNoticeYn=N&amp;bdOpenYn=Y&amp;listType=list&amp;pageSize=9&amp;viewYn=Y">한아세안센터 카페 소개</a></div>
+                </div>
+              </details>
             </li>
-            <li data-next data-places="post-office book-street opera" data-edit="day2-walk">
-              <div class="trip-clock"><time datetime="2026-12-14T14:40:00+07:00">14:40</time></div>
-              <div>
-                <h3>중앙우체국과 책거리에서 오페라하우스까지</h3>
-                <p>우체국과 책거리를 둘러보고 동코이 거리를 걸어 오페라하우스 외관을 봅니다.</p>
-                <div class="actions"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Saigon+Central+Post+Office+Ho+Chi+Minh&amp;destination=Saigon+Opera+House+Ho+Chi+Minh&amp;travelmode=walking&amp;waypoints=Nguyen+Van+Binh+Book+Street+Ho+Chi+Minh">우체국에서 오페라하우스까지</a></div>
-              </div>
+            <li data-next data-places="post-office book-street opera">
+              <details class="trip-step" name="trip-day-2">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-14T14:40:00+07:00">14:40</time></span>
+                  <span class="trip-step-title">중앙우체국과 책거리에서 오페라하우스까지</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>프랑스 식민지 시기의 건물인 중앙우체국에서는 오래된 전화 부스와 타일 바닥을 봅니다. 옆 책거리의 서점을 둘러보고 동코이 거리를 따라 오페라하우스 외관까지 걷습니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Saigon+Central+Post+Office+Ho+Chi+Minh&amp;destination=Saigon+Opera+House+Ho+Chi+Minh&amp;travelmode=walking&amp;waypoints=Nguyen+Van+Binh+Book+Street+Ho+Chi+Minh">우체국에서 오페라하우스까지</a><a href="./places.html#post-office">우체국과 주변 사진</a></div>
+                </div>
+              </details>
             </li>
-            <li data-next data-places="temple-leaf" data-edit="temple-leaf">
-              <div class="trip-clock"><time datetime="2026-12-14T15:30:00+07:00">15:30</time></div>
-              <div>
-                <h3>템플리프에서 전신 60분</h3>
-                <p>32 Thái Văn Lung에서 파고다 전신을 받습니다. 1인 520,000동입니다. 워터버스를 탈 날은 16:30에 끝나는 시간으로 잡습니다.</p>
-                <div class="actions"><a href="./spas.html#booking-temple-leaf">이 시간으로 예약</a><a href="./spas.html#temple-leaf">템플리프 메뉴와 예약</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Temple+Leaf+Sauna+32+Thai+Van+Lung+Ho+Chi+Minh&amp;destination=Bach+Dang+Waterbus+Station+10B+Ton+Duc+Thang+Ho+Chi+Minh&amp;travelmode=walking">스파에서 박당 부두까지</a></div>
-              </div>
+            <li data-next data-places="temple-leaf">
+              <details class="trip-step" name="trip-day-2">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-14T15:30:00+07:00">15:30</time></span>
+                  <span class="trip-step-title">템플리프에서 전신 60분</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>32 Thái Văn Lung의 템플리프는 마사지에 사우나를 함께 이용할 수 있는 스파입니다. 일정에는 파고다 전신 60분을 넣었습니다. 1인 520,000동입니다. 워터버스를 탈 날은 16:30에 끝나는 시간으로 잡습니다.</p>
+                  <div class="actions"><a href="./spas.html#booking-temple-leaf">이 시간으로 예약</a><a href="./spas.html#temple-leaf">템플리프 메뉴와 예약</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Temple+Leaf+Sauna+32+Thai+Van+Lung+Ho+Chi+Minh&amp;destination=Bach+Dang+Waterbus+Station+10B+Ton+Duc+Thang+Ho+Chi+Minh&amp;travelmode=walking">스파에서 박당 부두까지</a></div>
+                </div>
+              </details>
             </li>
             <li data-next data-places="bach-dang thu-thiem riverside">
-              <div class="trip-clock"><time datetime="2026-12-14T16:50:00+07:00">16:50</time></div>
-              <div>
-                <h3>박당 부두에서 투티엠 야경으로</h3>
-                <p>박당에서 투티엠으로 가는 17:10 편을 우선 확인합니다. 투티엠 강변 공원에서 1군 야경을 보고 그랩을 타고 저녁 식당으로 갑니다.</p>
-                <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bach+Dang+Waterbus+Station+10B+Ton+Duc+Thang+Ho+Chi+Minh">박당 부두 지도</a><a href="https://saigonwaterbus.com/dat-ve-truc-tuyen?web=internal-channel">배편 확인과 예매</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Cong+vien+bo+song+Sai+Gon+Thu+Thiem+Ho+Chi+Minh">투티엠 강변 공원</a><a href="https://www.instagram.com/p/DdWuItCJ1Ll/">투티엠 야경 영상</a></div>
-              </div>
+              <details class="trip-step" name="trip-day-2">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-14T16:50:00+07:00">16:50</time></span>
+                  <span class="trip-step-title">박당 부두에서 투티엠 야경으로</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>박당에서 투티엠으로 가는 17:10 편을 우선 확인합니다. 투티엠 강변 공원에서 1군 야경을 보고 그랩을 타고 저녁 식당으로 갑니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bach+Dang+Waterbus+Station+10B+Ton+Duc+Thang+Ho+Chi+Minh">박당 부두 지도</a><a href="https://saigonwaterbus.com/dat-ve-truc-tuyen?web=internal-channel">배편 확인과 예매</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Cong+vien+bo+song+Sai+Gon+Thu+Thiem+Ho+Chi+Minh">투티엠 강변 공원</a><a href="https://www.instagram.com/p/DdWuItCJ1Ll/">투티엠 야경 영상</a></div>
+                </div>
+              </details>
             </li>
-            <li data-next data-places="hoa-tuc" data-edit="day2-dinner">
-              <div class="trip-clock"><time datetime="2026-12-14T18:50:00+07:00">18:50</time></div>
-              <div>
-                <h3>호아뚝에서 저녁</h3>
-                <p>74/7 Hai Bà Trưng 안뜰에 있는 미쉐린 가이드 식당입니다. 자몽과 새우 샐러드나 잎에 싸서 구운 소고기를 나눠 먹고 꾸인뉴로 걸어갑니다. 채식 저녁을 원하면 Hum Central을 고릅니다.</p>
-                <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Hoa+Tuc+74+7+Hai+Ba+Trung+Ho+Chi+Minh">호아뚝 지도</a><a href="https://hoatuc.com/">공식 예약</a><a href="https://guide.michelin.com/vn/en/ho-chi-minh/ho-chi-minh_2978179/restaurant/hoa-tuc">미쉐린 가이드</a><a href="https://hum-dining.vn/dat-ban-tai-hum-central/">Hum Central 예약</a></div>
-              </div>
+            <li data-next data-places="hoa-tuc">
+              <details class="trip-step" name="trip-day-2">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-14T18:50:00+07:00">18:50</time></span>
+                  <span class="trip-step-title">호아뚝에서 저녁</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>74/7 Hai Bà Trưng 안뜰에 있는 미쉐린 가이드 식당입니다. 자몽과 새우 샐러드나 잎에 싸서 구운 소고기를 나눠 먹고 꾸인뉴로 걸어갑니다. 채식 저녁을 원하면 Hum Central을 고릅니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Hoa+Tuc+74+7+Hai+Ba+Trung+Ho+Chi+Minh">호아뚝 지도</a><a href="https://hoatuc.com/">공식 예약</a><a href="https://guide.michelin.com/vn/en/ho-chi-minh/ho-chi-minh_2978179/restaurant/hoa-tuc">미쉐린 가이드</a><a href="https://hum-dining.vn/dat-ban-tai-hum-central/">Hum Central 예약</a></div>
+                </div>
+              </details>
             </li>
-            <li data-next data-places="quynh" data-edit="quynh-evening">
-              <div class="trip-clock"><time datetime="2026-12-14T20:30:00+07:00">20:30</time></div>
-              <div>
-                <h3>꾸인뉴 137에서 발 마사지</h3>
-                <p>147-149 Hàm Nghi에서 발 마사지로 마무리합니다. 야경이나 저녁이 길어질 수 있으니 이 시각은 여유에 맞춰 조정합니다.</p>
-                <div class="actions"><a href="./spas.html#booking-quynh-evening">이 시간으로 예약</a><a href="./spas.html#quynh-nhu">꾸인뉴 137과 지도</a></div>
-              </div>
+            <li data-next data-places="quynh">
+              <details class="trip-step" name="trip-day-2">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-14T20:30:00+07:00">20:30</time></span>
+                  <span class="trip-step-title">꾸인뉴 137에서 발 마사지</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>함응이점은 숙소 근처에 있는 발 마사지숍입니다. 147-149 Hàm Nghi에서 발 60분을 받습니다. 야경이나 저녁이 길어지면 매장에 늦은 시각이 가능한지 묻습니다.</p>
+                  <div class="actions"><a href="./spas.html#booking-quynh-evening">이 시간으로 예약</a><a href="./spas.html#quynh-nhu">꾸인뉴 137과 지도</a></div>
+                </div>
+              </details>
             </li>
           </ol>
         </div>
@@ -390,92 +467,131 @@
           <div class="actions"><a href="https://www.luneproduction.com/ao-show">오페라하우스 A O 쇼 일정</a></div>
         </details>
       </section>
-      <section class="trip-day" id="day-3" data-edit-from="10:00" data-date="2026-12-15" aria-labelledby="day-3-title">
+      <section class="trip-day" id="day-3" data-date="2026-12-15" aria-labelledby="day-3-title">
         <header class="trip-lead">
           <h2 id="day-3-title">호텔에서 쉬고 호티끼에서 저녁</h2>
           <p class="milestone">조식과 휴식 뒤 수영</p>
-          <p>오전에는 숙소에서 느긋하게 보냅니다. 표시 시각은 이동과 예약에 참고할 기준입니다.</p>
           <p class="next-status" data-next-label hidden></p>
         </header>
-        <div class="book-panel trip-panel">
-          <h3>시간순으로 따라가기</h3>
+        <div class="book-panel trip-panel trip-schedule">
           <ol class="trip-steps">
             <li data-next data-places="hotel">
-              <div class="trip-clock"><time datetime="2026-12-15T08:30:00+07:00">08:30</time></div>
-              <div>
-                <h3>호텔에서 조식</h3>
-                <p>숙소에서 여유 있게 아침을 먹습니다.</p>
-              </div>
+              <details class="trip-step" name="trip-day-3">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-15T08:30:00+07:00">08:30</time></span>
+                  <span class="trip-step-title">호텔에서 조식</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>숙소에서 여유 있게 아침을 먹습니다.</p>
+                </div>
+              </details>
             </li>
             <li data-next>
-              <div class="trip-clock"><time datetime="2026-12-15T09:15:00+07:00">09:15</time></div>
-              <div>
-                <h3>숙소에서 푹 쉬기</h3>
-                <p>아침에 볼 일을 따로 잡지 않고 객실이나 호텔에서 쉽니다.</p>
-              </div>
+              <details class="trip-step" name="trip-day-3">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-15T09:15:00+07:00">09:15</time></span>
+                  <span class="trip-step-title">숙소에서 푹 쉬기</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>아침에 볼 일을 따로 잡지 않고 객실이나 호텔에서 쉽니다.</p>
+                </div>
+              </details>
             </li>
             <li data-next>
-              <div class="trip-clock"><time datetime="2026-12-15T10:00:00+07:00">10:00</time></div>
-              <div>
-                <h3>호텔 수영장</h3>
-                <p>옥상 수영장을 이용합니다. 수영장 운영 시각은 체크인 때 확인합니다.</p>
-              </div>
+              <details class="trip-step" name="trip-day-3">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-15T10:00:00+07:00">10:00</time></span>
+                  <span class="trip-step-title">호텔 수영장</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>오 락 샤르네 옥상에 수영장과 선베드가 있습니다. 운영 시각은 체크인 때 확인합니다.</p>
+                  <div class="actions"><a href="./hotels.html#charner">옥상 수영장 사진</a></div>
+                </div>
+              </details>
             </li>
-            <li data-next data-places="me-healing" data-edit="me-healing">
-              <div class="trip-clock"><time datetime="2026-12-15T11:00:00+07:00">11:00</time></div>
-              <div>
-                <h3>메 힐링에서 허브 샴푸와 두피 45분</h3>
-                <p>떤딘 지점 31 Nguyễn Văn Thủ입니다. 두 사람이 같이 받는 시간으로 잡습니다. 기본 코스는 1인 199,000동부터입니다.</p>
-                <div class="actions"><a href="./spas.html#booking-me-healing">이 시간으로 예약</a><a href="./spas.html#me-healing">메 힐링 메뉴와 예약</a></div>
-              </div>
+            <li data-next data-places="me-healing">
+              <details class="trip-step" name="trip-day-3">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-15T11:00:00+07:00">11:00</time></span>
+                  <span class="trip-step-title">메 힐링에서 허브 샴푸와 두피 45분</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>허브 샴푸와 두피 관리를 하는 베트남식 헤드 스파입니다. 31 Nguyễn Văn Thủ의 떤딘 지점에서 두 사람이 같은 시각에 시작하도록 요청합니다. 기본 코스는 1인 199,000동부터입니다.</p>
+                  <div class="actions"><a href="./spas.html#booking-me-healing">이 시간으로 예약</a><a href="./spas.html#me-healing">메 힐링 메뉴와 예약</a></div>
+                </div>
+              </details>
             </li>
-            <li data-next data-places="cuc-gach" data-edit="day3-lunch">
-              <div class="trip-clock"><time datetime="2026-12-15T12:30:00+07:00">12:30</time></div>
-              <div>
-                <h3>꾹각꽌에서 점심</h3>
-                <p>10 Đặng Tất의 미쉐린 가이드 가정식 식당입니다. 레몬그라스 두부와 볶은 채소를 나눠 먹고 같은 떤딘 동네에서 커피를 마십니다.</p>
-                <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Cuc+Gach+Quan+10+Dang+Tat+Ho+Chi+Minh">꾹각꽌 지도</a><a href="https://guide.michelin.com/vn/en/ho-chi-minh/ho-chi-minh_2978179/restaurant/cuc-gach-quan">미쉐린 가이드</a><a href="tel:+842838480144">예약 전화</a></div>
-              </div>
+            <li data-next data-places="cuc-gach">
+              <details class="trip-step" name="trip-day-3">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-15T12:30:00+07:00">12:30</time></span>
+                  <span class="trip-step-title">꾹각꽌에서 점심</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>10 Đặng Tất의 미쉐린 가이드 가정식 식당입니다. 레몬그라스 두부와 볶은 채소를 나눠 먹고 같은 떤딘 동네에서 커피를 마십니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Cuc+Gach+Quan+10+Dang+Tat+Ho+Chi+Minh">꾹각꽌 지도</a><a href="https://guide.michelin.com/vn/en/ho-chi-minh/ho-chi-minh_2978179/restaurant/cuc-gach-quan">미쉐린 가이드</a><a href="tel:+842838480144">예약 전화</a></div>
+                </div>
+              </details>
             </li>
-            <li data-next data-places="tan-dinh cong" data-edit="day3-cafe">
-              <div class="trip-clock"><time datetime="2026-12-15T13:45:00+07:00">13:45</time></div>
-              <div>
-                <h3>핑크성당 맞은편 콩카페</h3>
-                <p>떤딘성당 외관을 보고 바로 맞은편 274 Hai Bà Trưng으로 건너갑니다. 위층 창가에서 핑크성당을 보며 코코넛 커피를 마십니다.</p>
-                <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tan+Dinh+Church+Ho+Chi+Minh">떤딘성당 지도</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Cong+Caphe+274+Hai+Ba+Trung+Ho+Chi+Minh">콩카페 지도</a><a href="https://sg.trip.com/moments/detail/ho-chi-minh-city-434-144205497/">창가 사진과 방문 후기</a></div>
-              </div>
+            <li data-next data-places="tan-dinh cong">
+              <details class="trip-step" name="trip-day-3">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-15T13:45:00+07:00">13:45</time></span>
+                  <span class="trip-step-title">핑크성당 맞은편 콩카페</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>떤딘성당 외관을 보고 바로 맞은편 274 Hai Bà Trưng으로 건너갑니다. 위층 창가에서 핑크성당을 보며 코코넛 커피를 마십니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tan+Dinh+Church+Ho+Chi+Minh">떤딘성당 지도</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Cong+Caphe+274+Hai+Ba+Trung+Ho+Chi+Minh">콩카페 지도</a><a href="https://sg.trip.com/moments/detail/ho-chi-minh-city-434-144205497/">창가 사진과 방문 후기</a></div>
+                </div>
+              </details>
             </li>
-            <li data-next data-places="war-museum" data-edit="day3-museum">
-              <div class="trip-clock"><time datetime="2026-12-15T14:55:00+07:00">14:55</time></div>
-              <div>
-                <h3>전쟁박물관</h3>
-                <p>콩카페에서 나와 28 Võ Văn Tần으로 이동합니다. 시간이 밀리면 카페를 짧게 보고 박물관 관람 시간을 확보합니다.</p>
-                <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=War+Remnants+Museum+28+Vo+Van+Tan+Ho+Chi+Minh">전쟁박물관 지도</a></div>
-              </div>
+            <li data-next data-places="war-museum">
+              <details class="trip-step" name="trip-day-3">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-15T14:55:00+07:00">14:55</time></span>
+                  <span class="trip-step-title">전쟁박물관</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>전쟁박물관은 베트남전 당시의 보도사진과 유물을 전시하는 곳입니다. 콩카페에서 나와 28 Võ Văn Tần으로 이동합니다. 시간이 밀리면 카페를 짧게 보고 박물관 관람 시간을 확보합니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=War+Remnants+Museum+28+Vo+Van+Tan+Ho+Chi+Minh">전쟁박물관 지도</a><a href="./places.html#war-remnants">전시와 관람 안내</a></div>
+                </div>
+              </details>
             </li>
-            <li data-next data-places="ho-thi-ky-food" data-edit="day3-dinner">
-              <div class="trip-clock"><time datetime="2026-12-15T17:30:00+07:00">17:30</time></div>
-              <div>
-                <h3>호티끼에서 저녁</h3>
-                <p>먹거리 골목에서 꼬치와 반미를 나눠 먹습니다.</p>
-                <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ho+Thi+Ky+Street+Food+Market+Ho+Chi+Minh">호티끼 먹거리 골목</a><a href="https://www.youtube.com/watch?v=Q5IcAFaeCMw">호티끼 야시장 브이로그</a></div>
-              </div>
+            <li data-next data-places="ho-thi-ky-food">
+              <details class="trip-step" name="trip-day-3">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-15T17:30:00+07:00">17:30</time></span>
+                  <span class="trip-step-title">호티끼에서 저녁</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>호티끼 꽃시장과 붙어 있는 길거리 음식 골목입니다. 꼬치와 반미를 나눠 먹고 단 게 당기면 캄보디아식 쩨를 맛봅니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ho+Thi+Ky+Street+Food+Market+Ho+Chi+Minh">호티끼 먹거리 골목</a><a href="https://www.youtube.com/watch?v=Q5IcAFaeCMw">호티끼 야시장 브이로그</a><a href="https://visithcmc.vn/vi/thien-duong-am-thuc-duong-pho-tai-sai-gon/">호치민 관광청 먹거리 소개</a></div>
+                </div>
+              </details>
             </li>
-            <li data-next data-places="ho-thi-ky-flower" data-edit="day3-market">
-              <div class="trip-clock"><time datetime="2026-12-15T18:30:00+07:00">18:30</time></div>
-              <div>
-                <h3>저녁 먹고 호티끼 꽃시장 산책</h3>
-                <p>같은 동네에서 꽃시장 골목을 둘러보고 사진을 찍습니다. 비가 많이 오면 사이공센터에서 저녁과 쇼핑을 묶습니다.</p>
-                <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ho+Thi+Ky+Flower+Market+Ho+Chi+Minh">꽃시장 지도</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Saigon+Centre+65+Le+Loi+Ho+Chi+Minh">사이공센터 지도</a></div>
-              </div>
+            <li data-next data-places="ho-thi-ky-flower">
+              <details class="trip-step" name="trip-day-3">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-15T18:30:00+07:00">18:30</time></span>
+                  <span class="trip-step-title">저녁 먹고 호티끼 꽃시장 산책</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>달랏 등에서 들어온 꽃을 도매와 소매로 파는 시장입니다. 저녁을 먹은 골목에서 이어 걸으며 꽃가게를 둘러봅니다. 비가 많이 오면 사이공센터에서 저녁과 쇼핑을 묶습니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ho+Thi+Ky+Flower+Market+Ho+Chi+Minh">꽃시장 지도</a><a href="https://visithcmc.vn/listing/shopping/the-unique-markets-in-the-city-you-should-not-miss/">호치민 관광청 시장 소개</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Saigon+Centre+65+Le+Loi+Ho+Chi+Minh">사이공센터 지도</a></div>
+                </div>
+              </details>
             </li>
-            <li data-next data-places="cat-moc" data-edit="cat-moc">
-              <div class="trip-clock"><time datetime="2026-12-15T19:40:00+07:00">19:40</time></div>
-              <div>
-                <h3>깟목 스파에서 발 60분</h3>
-                <p>호티끼에서 그랩으로 63 Trần Đình Xu로 이동합니다. 발 60분은 1인 350,000동입니다. 마지막 접수는 20:30입니다. 숙소에 돌아오면 짐을 싸고 다음 날 07:45 출발 알람을 맞춥니다.</p>
-                <div class="actions"><a href="./spas.html#booking-cat-moc">이 시간으로 예약</a><a href="./spas.html#cat-moc">깟목 스파 메뉴와 예약</a></div>
-              </div>
+            <li data-next data-places="cat-moc">
+              <details class="trip-step" name="trip-day-3">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-15T19:40:00+07:00">19:40</time></span>
+                  <span class="trip-step-title">깟목 스파에서 발 60분</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>깟목은 발 마사지와 오일 전신 코스가 있는 스파입니다. 호티끼에서 그랩으로 63 Trần Đình Xu까지 이동해 발 60분을 받습니다. 1인 350,000동입니다. 마지막 접수는 20:30입니다. 숙소에 돌아오면 짐을 싸고 다음 날 07:45 출발 알람을 맞춥니다.</p>
+                  <div class="actions"><a href="./spas.html#booking-cat-moc">이 시간으로 예약</a><a href="./spas.html#cat-moc">깟목 스파 메뉴와 예약</a></div>
+                </div>
+              </details>
             </li>
           </ol>
         </div>
@@ -492,37 +608,65 @@
           <p>출발은 베트남 시각이고 인천 도착은 한국 시각입니다. 시내 마사지는 전날 저녁까지 받습니다.</p>
           <p class="next-status" data-next-label hidden></p>
         </header>
-        <div class="book-panel trip-panel">
-          <h3>시간순으로 따라가기</h3>
+        <div class="book-panel trip-panel trip-schedule">
           <ol class="trip-steps">
             <li data-next>
-              <div class="trip-clock"><time datetime="2026-12-16T07:00:00+07:00">07:00</time></div>
-              <div><h3>조식과 체크아웃</h3><p>여권 두 권, 캐리어, 충전기와 보조배터리를 챙깁니다. 프런트에서 체크아웃 후 Grab을 호출합니다.</p></div>
+              <details class="trip-step" name="trip-day-4">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-16T07:00:00+07:00">07:00</time></span>
+                  <span class="trip-step-title">조식과 체크아웃</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>여권 두 권, 캐리어, 충전기와 보조배터리를 챙깁니다. 프런트에서 체크아웃 후 Grab을 호출합니다.</p>
+                </div>
+              </details>
             </li>
             <li data-next data-places="hotel">
-              <div class="trip-clock"><time datetime="2026-12-16T07:45:00+07:00">07:45</time></div>
-              <div>
-                <h3>호치민공항 국제선 T2로 출발</h3>
-                <p>목적지를 기사에게도 보여 줍니다. 앱 호출이 지연되면 프런트에 공항행 택시를 요청합니다. 교통이 막히면 조식 시간을 줄여 먼저 나갑니다.</p>
-                <p class="trip-address" lang="vi">Ga Quốc tế T2, Sân bay Tân Sơn Nhất</p>
-                <div class="actions"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Au+Lac+Charner+87+Ho+Tung+Mau&amp;destination=Tan+Son+Nhat+Airport+International+Terminal+T2&amp;travelmode=driving">숙소에서 국제선 T2까지</a></div>
-              </div>
+              <details class="trip-step" name="trip-day-4">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-16T07:45:00+07:00">07:45</time></span>
+                  <span class="trip-step-title">호치민공항 국제선 T2로 출발</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>목적지를 기사에게도 보여 줍니다. 앱 호출이 지연되면 프런트에 공항행 택시를 요청합니다. 교통이 막히면 조식 시간을 줄여 먼저 나갑니다.</p>
+                  <p class="trip-address" lang="vi">Ga Quốc tế T2, Sân bay Tân Sơn Nhất</p>
+                  <div class="actions"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Au+Lac+Charner+87+Ho+Tung+Mau&amp;destination=Tan+Son+Nhat+Airport+International+Terminal+T2&amp;travelmode=driving">숙소에서 국제선 T2까지</a></div>
+                </div>
+              </details>
             </li>
             <li data-next data-places="sgn">
-              <div class="trip-clock"><time datetime="2026-12-16T09:05:00+07:00">09:05</time></div>
-              <div><h3>VJ860 카운터로 바로 이동</h3><p>전광판에서 카운터 확인 → 여권 제시와 짐 부치기 → 출국심사와 보안검색 → 탑승구 확인. 11:15까지 탑승구에 도착하는 것을 목표로 합니다. 식사와 쇼핑은 보안검색 후 시간 여유를 보고 합니다.</p></div>
+              <details class="trip-step" name="trip-day-4">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-16T09:05:00+07:00">09:05</time></span>
+                  <span class="trip-step-title">VJ860 카운터로 바로 이동</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>전광판에서 카운터 확인 → 여권 제시와 짐 부치기 → 출국심사와 보안검색 → 탑승구 확인. 11:15까지 탑승구에 도착하는 것을 목표로 합니다. 식사와 쇼핑은 보안검색 후 시간 여유를 보고 합니다.</p>
+                </div>
+              </details>
             </li>
             <li data-next>
-              <div class="trip-clock"><time datetime="2026-12-16T12:05:00+07:00">12:05</time></div>
-              <div><h3>VJ860 호치민 출발</h3><p>인천공항 T1 도착 예정은 한국 시각 19:25입니다.</p></div>
+              <details class="trip-step" name="trip-day-4">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-16T12:05:00+07:00">12:05</time></span>
+                  <span class="trip-step-title">VJ860 호치민 출발</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>인천공항 T1 도착 예정은 한국 시각 19:25입니다.</p>
+                </div>
+              </details>
             </li>
             <li data-next>
-              <div class="trip-clock"><time datetime="2026-12-16T19:25:00+09:00">19:25</time><small>한국</small></div>
-              <div>
-                <h3>인천 T1에서 짐 찾고 귀가</h3>
-                <p>장지 방면은 6600번이고 사당 방면은 6016번입니다. 도착층 공항버스 매표소에서 다음 편을 확인합니다. 배차가 길거나 막차가 끝났으면 공항철도로 이동합니다.</p>
-                <div class="actions"><a href="https://www.seoulairbus.com/timetableAll/7/0">6600 T1 출발표</a><a href="https://www.airportlimousine.co.kr/sub/sub01.php?cat_no=49">6016 공항 출발표</a><a href="https://www.arex.or.kr/">공항철도</a></div>
-              </div>
+              <details class="trip-step" name="trip-day-4">
+                <summary class="trip-step-trigger">
+                  <span class="trip-clock"><time datetime="2026-12-16T19:25:00+09:00">19:25</time><small>한국</small></span>
+                  <span class="trip-step-title">인천 T1에서 짐 찾고 귀가</span>
+                </summary>
+                <div class="trip-step-body">
+                  <p>장지 방면은 6600번이고 사당 방면은 6016번입니다. 도착층 공항버스 매표소에서 다음 편을 확인합니다. 배차가 길거나 막차가 끝났으면 공항철도로 이동합니다.</p>
+                  <div class="actions"><a href="https://www.seoulairbus.com/timetableAll/7/0">6600 T1 출발표</a><a href="https://www.airportlimousine.co.kr/sub/sub01.php?cat_no=49">6016 공항 출발표</a><a href="https://www.arex.or.kr/">공항철도</a></div>
+                </div>
+              </details>
             </li>
           </ol>
         </div>

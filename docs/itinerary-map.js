@@ -1,5 +1,3 @@
-import { readTripTimes, writeTripTimes } from "./trip-times.js";
-
 const places = {
   sgn: ["떤선녓공항 국제선 T2", "이동", 106.663769, 10.816578, "Tan Son Nhat Airport International Terminal T2"],
   hotel: ["오 락 샤르네", "숙소", 106.703677, 10.772093, "Au Lac Charner 87 Ho Tung Mau"],
@@ -41,84 +39,32 @@ const placeColors = {
   카페: "#80522d",
 };
 
-export function mountTripMap(onScheduleChanged) {
+export function mountTripMap() {
   const panel = document.querySelector("#trip-route");
+  const summary = panel.querySelector("summary");
   const list = panel.querySelector("[data-route-stops]");
   const mapStatus = panel.querySelector("[data-route-tiles]");
-  const status = panel.querySelector("[data-route-status]");
   const selection = panel.querySelector("[data-route-selection]");
-  const editor = panel.querySelector("[data-route-edit]");
-  const timeInput = editor.querySelector("input");
   const fit = panel.querySelector("[data-route-fit]");
-  const previous = panel.querySelector("[data-route-before]");
-  const next = panel.querySelector("[data-route-after]");
-  const reset = panel.querySelector("[data-route-reset]");
   const directions = panel.querySelector("[data-route-directions]");
-  const dayLabel = panel.querySelector("[data-route-date]");
   const booking = panel.querySelector("[data-route-booking]");
-  const defaults = Object.fromEntries(
-    Array.from(document.querySelectorAll("[data-edit]"), row => [
-      row.dataset.edit,
-      row.querySelector("time").textContent,
-    ]),
-  );
-  let edits = readTripTimes();
+  const dayLabel = panel.querySelector("[data-route-date]");
+  const dateFormat = new Intl.DateTimeFormat("ko-KR", {
+    timeZone: "UTC", month: "long", day: "numeric", weekday: "long",
+  });
   let day;
   let route = [];
   let selected;
   let map;
   let mapRequest;
 
-  function applyTimes(screen) {
-    const steps = Array.from(screen.querySelectorAll("[data-next]"));
-    for (const step of steps) {
-      const id = step.dataset.edit;
-      if (!id) continue;
-      const time = step.querySelector("time");
-      const value = edits[id] ?? defaults[id];
-      time.textContent = value;
-      time.dateTime = `${screen.dataset.date}T${value}:00+07:00`;
-    }
-    steps.sort((first, second) => Date.parse(first.querySelector("time").dateTime) -
-      Date.parse(second.querySelector("time").dateTime));
-    steps[0]?.parentElement.append(...steps);
-  }
-
-  for (const screen of document.querySelectorAll("[data-edit-from]")) applyTimes(screen);
+  panel.open = matchMedia("(min-width: 741px)").matches;
+  fit.disabled = true;
 
   function show(screen) {
     if (screen === day) return;
     day = screen;
     selected = undefined;
-    status.textContent = "";
-    renderList();
-    list.scrollTop = 0;
-    if (panel.hidden) return;
-    if (map) {
-      map.draw(route, selected);
-      requestAnimationFrame(() => fitDay());
-      return;
-    }
-    if (mapRequest) return;
-    mapRequest = loadOpenLayers().then(() => {
-      map = createMap(panel.querySelector("#walk-map"), selectStop, () => {
-        mapStatus.textContent = "배경 지도를 불러오지 못했어요. 장소 목록과 길찾기는 이용할 수 있어요.";
-        mapStatus.hidden = false;
-      });
-      mapStatus.hidden = true;
-      fit.disabled = false;
-      map.draw(route, selected);
-      if (!panel.hidden) requestAnimationFrame(() => fitDay());
-    }).catch(() => {
-      mapStatus.textContent = "지도를 열 수 없어요. 장소 목록에서 일정과 길찾기를 볼 수 있어요.";
-    });
-  }
-
-  function fitDay() {
-    map.fit(day.id === "day-1" ? route.filter(stop => stop.id !== "sgn") : route);
-  }
-
-  function renderList() {
     route = Array.from(day.querySelectorAll("[data-places]")).flatMap(row =>
       row.dataset.places.split(" ").map(id => {
         const [name, category, longitude, latitude, query] = places[id];
@@ -128,10 +74,7 @@ export function mountTripMap(onScheduleChanged) {
     panel.hidden = route.length === 0;
     if (panel.hidden) return;
 
-    const [year, month, date] = day.dataset.date.split("-").map(Number);
-    const weekday = new Intl.DateTimeFormat("ko-KR", { timeZone: "UTC", weekday: "long" })
-      .format(new Date(Date.UTC(year, month - 1, date)));
-    dayLabel.textContent = `${month}월 ${date}일 ${weekday} | 장소 ${route.length}곳`;
+    dayLabel.textContent = dateFormat.format(new Date(day.dataset.date));
     list.replaceChildren(...route.map((stop, index) => {
       const item = document.createElement("li");
       const button = document.createElement("button");
@@ -141,7 +84,7 @@ export function mountTripMap(onScheduleChanged) {
       button.type = "button";
       button.className = "trip-route-stop";
       button.dataset.stop = stop.id;
-      button.setAttribute("aria-pressed", String(stop.id === selected));
+      button.setAttribute("aria-pressed", "false");
       badge.className = "trip-route-number";
       badge.style.setProperty("--stop-color", placeColors[stop.category]);
       badge.textContent = index + 1;
@@ -152,102 +95,72 @@ export function mountTripMap(onScheduleChanged) {
       item.append(button);
       return item;
     }));
-    reset.hidden = !Array.from(day.querySelectorAll("[data-edit]")).some(row => edits[row.dataset.edit]);
-    renderSelection();
+    selection.hidden = true;
+    list.scrollTop = 0;
+    renderMap();
+  }
+
+  function renderMap() {
+    if (!panel.open || panel.hidden) return;
+
+    if (map) {
+      map.draw(route, selected?.id);
+      requestAnimationFrame(() => {
+        const stops = day.id === "day-1" ? route.filter(stop => stop.id !== "sgn") : route;
+        map.fit(stops);
+      });
+      return;
+    }
+    if (mapRequest) return;
+
+    mapRequest = loadOpenLayers().then(() => {
+      map = createMap(panel.querySelector("#walk-map"), selectStop, () => {
+        mapStatus.textContent = "배경 지도를 불러오지 못했어요. 장소 목록에서 상세 정보와 길찾기를 확인하세요.";
+        mapStatus.hidden = false;
+      });
+      mapStatus.hidden = true;
+      fit.disabled = false;
+      renderMap();
+    }).catch(() => {
+      mapStatus.textContent = "지도를 열 수 없어요. 장소 목록에서 상세 정보와 길찾기를 확인하세요.";
+    });
   }
 
   function selectStop(id, focusMap = false) {
-    selected = id;
+    selected = route.find(stop => stop.id === id);
     for (const button of list.querySelectorAll("button")) {
       button.setAttribute("aria-pressed", String(button.dataset.stop === id));
     }
-    renderSelection();
-    map?.draw(route, selected);
-    if (focusMap) map?.focus(route.find(stop => stop.id === id));
-  }
-
-  function renderSelection() {
-    const stop = route.find(point => point.id === selected);
-    selection.hidden = !stop;
-    if (!stop) return;
-    directions.href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(stop.query + " Ho Chi Minh City")}`;
-    directions.textContent = `${stop.name} 길찾기`;
-    const bookingLink = stop.row.querySelector('a[href^="./spas.html#booking-"]');
+    selection.hidden = false;
+    directions.href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(selected.query + " Ho Chi Minh City")}`;
+    const bookingLink = selected.row.querySelector('a[href^="./spas.html#booking-"]');
     booking.hidden = !bookingLink;
     if (bookingLink) booking.href = bookingLink.href;
-    editor.hidden = !stop.row.dataset.edit;
-    if (editor.hidden) return;
-    const { rows, index } = editPosition(stop.row);
-    timeInput.min = day.dataset.editFrom;
-    timeInput.value = stop.row.querySelector("time").textContent;
-    previous.disabled = index === 0;
-    next.disabled = index === rows.length - 1;
+    map?.draw(route, id);
+    if (focusMap) map?.focus(selected);
   }
 
-  function editPosition(row) {
-    const rows = Array.from(day.querySelectorAll("[data-edit]"));
-    return { rows, index: rows.indexOf(row) };
-  }
-
-  function update(changes, message) {
-    edits = { ...edits, ...changes };
-    for (const id of Object.keys(changes)) {
-      if (edits[id] === defaults[id] || !edits[id]) delete edits[id];
-    }
-    const saved = writeTripTimes(edits);
-    applyTimes(day);
-    renderList();
-    map?.draw(route, selected);
-    status.textContent = saved ? message : "이 화면에는 반영했어요. 브라우저 저장이 꺼져 있어 새로 열면 기본 일정으로 돌아갑니다.";
-    onScheduleChanged();
-  }
-
-  function move(offset) {
-    const row = route.find(stop => stop.id === selected)?.row;
-    if (!row?.dataset.edit) return;
-    const { rows, index } = editPosition(row);
-    const neighbor = rows[index + offset];
-    if (!neighbor) return;
-    update({
-      [row.dataset.edit]: neighbor.querySelector("time").textContent,
-      [neighbor.dataset.edit]: row.querySelector("time").textContent,
-    }, "방문 순서를 바꿨어요.");
-  }
-
-  fit.disabled = true;
+  panel.addEventListener("toggle", renderMap);
   fit.addEventListener("click", () => map?.fit(route));
   panel.querySelector("[data-route-timeline]").addEventListener("click", () => {
+    const heading = day.querySelector("h2");
+    heading.tabIndex = -1;
     day.scrollIntoView({ block: "start" });
-    day.querySelector("h2").setAttribute("tabindex", "-1");
-    day.querySelector("h2").focus({ preventScroll: true });
+    heading.focus({ preventScroll: true });
+  });
+  panel.querySelector("[data-route-details]").addEventListener("click", () => {
+    const step = selected.row.querySelector(".trip-step");
+    const trigger = step.querySelector("summary");
+    step.open = true;
+    trigger.scrollIntoView({ block: "start" });
+    trigger.focus({ preventScroll: true });
   });
   list.addEventListener("click", event => {
     const button = event.target.closest("[data-stop]");
     if (button) selectStop(button.dataset.stop, true);
   });
-  editor.addEventListener("submit", event => {
-    event.preventDefault();
-    const row = route.find(stop => stop.id === selected)?.row;
-    if (!row?.dataset.edit || !timeInput.reportValidity()) return;
-    const time = timeInput.value;
-    const occupied = Array.from(day.querySelectorAll("[data-next]")).some(step =>
-      step !== row && step.querySelector("time").dateTime === `${day.dataset.date}T${time}:00+07:00`,
-    );
-    if (occupied) {
-      status.textContent = "같은 시각에 일정이 있어요. 다른 시간을 골라 주세요.";
-      timeInput.focus();
-      return;
-    }
-    update({ [row.dataset.edit]: time }, "방문 시각을 저장했어요.");
-  });
-  previous.addEventListener("click", () => move(-1));
-  next.addEventListener("click", () => move(1));
-  reset.addEventListener("click", () => {
-    update(Object.fromEntries(Array.from(day.querySelectorAll("[data-edit]"), row => [row.dataset.edit, null])),
-      "이 날짜의 기본 일정으로 되돌렸어요.");
-  });
 
-  return { show, panel };
+  return { show, panel, summary };
 }
 
 function loadOpenLayers() {
