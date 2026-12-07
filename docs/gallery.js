@@ -34,8 +34,8 @@ if (typeof viewer?.showModal === "function") {
   document.addEventListener("click", (event) => {
     const link = event.target.closest(".photo-link");
     if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const card = navigation && link.closest(".stay-card");
-    photos = card ? [...card.querySelectorAll(".photo-link")] : [link];
+    const group = navigation && link.closest(".stay-card, .trip-photo-strip");
+    photos = group ? [...group.querySelectorAll(".photo-link")] : [link];
     currentIndex = photos.indexOf(link);
     showPhoto();
     viewer.showModal();

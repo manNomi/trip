@@ -17,10 +17,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=10">
+  <link rel="stylesheet" href="./styles.css?v=12">
   <script src="./checklist.js?v=2" defer></script>
+  <script src="./gallery.js?v=3" defer></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@10.11.0/ol.css">
-  <script src="./itinerary.js?v=4" type="module"></script>
+  <script src="./itinerary.js?v=5" type="module"></script>
 </head>
 <body>
   <a href="#content" class="skip">본문 바로가기</a>
@@ -144,6 +145,20 @@
           <p class="milestone">인천 T1에 07:50까지 도착</p>
           <p>인천에서는 한국 시각을 씁니다. 호치민 도착부터는 베트남 시각입니다.</p>
         </header>
+        <section class="book-panel trip-panel trip-photo-strip" aria-label="1일 차 방문지 사진">
+          <h3>방문지 사진</h3>
+          <div class="trip-photo-grid">
+            <figure>
+              <a class="photo-link" href="./assets/places/cafe-apartments.webp"><img src="./assets/places/cafe-apartments.webp" alt="응우옌후에 카페 아파트" loading="lazy" decoding="async"></a>
+              <figcaption>응우옌후에 카페 아파트</figcaption>
+            </figure>
+            <figure>
+              <a class="photo-link" href="./assets/places/bach-dang.webp"><img src="./assets/places/bach-dang.webp" alt="박당 강변과 워터버스 부두" loading="lazy" decoding="async"></a>
+              <figcaption>박당 강변과 워터버스 부두</figcaption>
+            </figure>
+          </div>
+          <div class="actions"><a href="https://phosol.vn/lien-he/">포 솔 지점 사진</a><a href="https://www.connectsaigon.com/octo">옥토 타파스 사진</a></div>
+        </section>
         <div class="book-panel trip-panel trip-schedule">
           <ol class="trip-steps">
             <li>
@@ -223,15 +238,15 @@
                 </div>
               </details>
             </li>
-            <li data-places="pho-ha">
+            <li data-places="pho-sol">
               <details class="trip-step" name="trip-day-1">
                 <summary class="trip-step-trigger">
                   <span class="trip-clock"><time datetime="2026-12-13T16:00:00+07:00">16:00</time></span>
-                  <span class="trip-step-title">포하에서 늦은 점심</span>
+                  <span class="trip-step-title">포 솔에서 뚝배기 쌀국수</span>
                 </summary>
                 <div class="trip-step-body">
-                  <p>포하는 호텔 근처 19 Hải Triều에 있는 쌀국수집입니다. 저녁 전에 가볍게 닭고기 쌀국수를 먹기 좋습니다.</p>
-                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Pho+Ha+19+Hai+Trieu+Ho+Chi+Minh">포하 지도</a></div>
+                  <p>27 Hải Triều의 포 솔에서 따뜻한 뚝배기 쌀국수를 먹습니다. 숙소와 같은 블록이라 공항에서 늦어져도 들르기 편합니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Pho+SOL+27+Hai+Trieu+Ho+Chi+Minh+City">지도와 사진</a><a href="https://phosol.vn/lien-he/">포 솔 공식 지점</a><a href="https://www.instagram.com/me_in_saigon/reel/C3hTJRry_ca/">추천 릴스</a></div>
                 </div>
               </details>
             </li>
@@ -259,26 +274,26 @@
                 </div>
               </details>
             </li>
-            <li data-places="ngon">
+            <li data-places="octo">
               <details class="trip-step" name="trip-day-1">
                 <summary class="trip-step-trigger">
                   <span class="trip-clock"><time datetime="2026-12-13T19:00:00+07:00">19:00</time></span>
-                  <span class="trip-step-title">꽌안응온에서 저녁</span>
+                  <span class="trip-step-title">옥토 타파스에서 저녁</span>
                 </summary>
                 <div class="trip-step-body">
-                  <p>160 Pasteur의 정원이 있는 베트남 식당에서 반쎄오와 쌀국수를 나눠 먹습니다. 식사 후에는 응우옌후에를 따라 박당 강변으로 내려갑니다.</p>
-                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Quan+An+Ngon+160+Pasteur+Ho+Chi+Minh">저녁 식당 지도</a><a href="https://nhahangngon.com.vn/?lang=en">공식 메뉴와 예약</a></div>
+                  <p>75 Hồ Tùng Mậu의 옥토에서 문어구이와 감자 타파스를 나눠 먹습니다. 카페 아파트에서 건물 한 블록 안쪽이라 걸어서 연결됩니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Octo+Tapas+Restobar+75+Ho+Tung+Mau+Ho+Chi+Minh+City">지도와 사진</a><a href="https://www.connectsaigon.com/octo">메뉴와 식당 사진</a><a href="https://www.instagram.com/me_in_saigon/reel/C3hTJRry_ca/">추천 릴스</a></div>
                 </div>
               </details>
             </li>
-            <li data-places="bach-dang">
+            <li data-places="bach-dang katinat">
               <details class="trip-step" name="trip-day-1">
                 <summary class="trip-step-trigger">
                   <span class="trip-clock"><time datetime="2026-12-13T20:00:00+07:00">20:00</time></span>
-                  <span class="trip-step-title">저녁 먹고 박당 강변 산책</span>
+                  <span class="trip-step-title">박당 강변 산책과 카티낫</span>
                 </summary>
                 <div class="trip-step-body">
-                  <p>박당은 사이공강 산책로와 워터버스 부두가 붙어 있는 곳입니다. 강 건너 투티엠 불빛을 보고 마사지숍으로 걸어갑니다. 쉬고 싶으면 부두 옆 카티낫 박당점에서 강을 보며 아보카도 요거트 스무디를 마십니다.</p>
+                  <p>박당은 사이공강 산책로와 워터버스 부두가 붙어 있는 곳입니다. 강 건너 투티엠 불빛을 보고 마사지숍으로 걸어갑니다. 부두 옆 카티낫 박당점에서 강과 랜드마크 81 방향을 보며 아보카도 요거트 스무디를 나눠 마십니다.</p>
                   <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bach+Dang+Waterbus+Station+10B+Ton+Duc+Thang+Ho+Chi+Minh">박당 강변 지도</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Katinat+Ben+Bach+Dang+10B+Ton+Duc+Thang">카티낫 박당점 지도</a><a href="./places.html#feed-cafes">카티낫 릴스 요약</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Bach+Dang+Waterbus+Station+10B+Ton+Duc+Thang+Ho+Chi+Minh&amp;destination=Saigon+Heritage+Spa+69+Hai+Ba+Trung+Ho+Chi+Minh&amp;travelmode=walking">박당에서 마사지숍까지</a></div>
                 </div>
               </details>
@@ -308,9 +323,27 @@
       </section>
       <section class="trip-day" id="day-2" data-date="2026-12-14" aria-labelledby="day-2-title">
         <header class="trip-lead">
-          <h2 id="day-2-title">1군 산책과 투티엠 강변 야경</h2>
+          <h2 id="day-2-title">통일궁과 벤탄시장 및 파인아트 미술관</h2>
           <p class="milestone">17:10 배를 타려면 16:50까지 박당 부두 도착</p>
         </header>
+        <section class="book-panel trip-panel trip-photo-strip" aria-label="2일 차 방문지 사진">
+          <h3>방문지 사진</h3>
+          <div class="trip-photo-grid">
+            <figure>
+              <a class="photo-link" href="./assets/places/independence-palace.webp"><img src="./assets/places/independence-palace.webp" alt="통일궁" loading="lazy" decoding="async"></a>
+              <figcaption>통일궁</figcaption>
+            </figure>
+            <figure>
+              <a class="photo-link" href="./assets/places/ben-thanh.webp"><img src="./assets/places/ben-thanh.webp" alt="벤탄시장" loading="lazy" decoding="async"></a>
+              <figcaption>벤탄시장</figcaption>
+            </figure>
+            <figure>
+              <a class="photo-link" href="./assets/places/fine-arts.webp"><img src="./assets/places/fine-arts.webp" alt="파인아트 미술관" loading="lazy" decoding="async"></a>
+              <figcaption>파인아트 미술관</figcaption>
+            </figure>
+          </div>
+          <div class="actions"><a href="https://www.instagram.com/p/DcFF844jF-Q/">오끼오 미술관점 사진</a></div>
+        </section>
         <div class="book-panel trip-panel trip-schedule">
           <ol class="trip-steps">
             <li data-places="hotel">
@@ -324,38 +357,39 @@
                 </div>
               </details>
             </li>
-            <li>
+            <li data-places="war-museum">
               <details class="trip-step" name="trip-day-2">
                 <summary class="trip-step-trigger">
-                  <span class="trip-clock"><time datetime="2026-12-14T09:30:00+07:00">09:30</time></span>
-                  <span class="trip-step-title">준비하고 나가기</span>
+                  <span class="trip-clock"><time datetime="2026-12-14T09:00:00+07:00">09:00</time></span>
+                  <span class="trip-step-title">전쟁박물관을 보고 통일궁 쪽으로 걷기 (선택)</span>
                 </summary>
                 <div class="trip-step-body">
-                  <p>호텔에서 준비한 뒤 편하게 걸을 신발을 신고 나갑니다.</p>
+                  <p>전쟁 사진과 기록을 전시합니다. 이른 출발이 가능하면 오전에 먼저 보고 통일궁으로 걷습니다. 여유 있게 관람하고 싶으면 오전에 이곳만 보고 벤탄시장으로 넘어갑니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=War+Remnants+Museum+28+Vo+Van+Tan+Ho+Chi+Minh+City">지도와 사진</a><a href="./places.html#war-remnants">박물관 사진</a></div>
                 </div>
               </details>
             </li>
-            <li data-places="ben-thanh palace">
+            <li data-places="palace ben-thanh">
               <details class="trip-step" name="trip-day-2">
                 <summary class="trip-step-trigger">
-                  <span class="trip-clock"><time datetime="2026-12-14T10:00:00+07:00">10:00</time></span>
-                  <span class="trip-step-title">벤탄시장과 통일궁</span>
+                  <span class="trip-clock"><time datetime="2026-12-14T10:15:00+07:00">10:15</time></span>
+                  <span class="trip-step-title">통일궁과 벤탄시장</span>
                 </summary>
                 <div class="trip-step-body">
-                  <p>벤탄시장은 먹거리와 기념품을 한곳에서 볼 수 있는 시장입니다. 통일궁은 옛 남베트남 대통령 관저로 쓰였던 곳입니다. 시장을 짧게 둘러보고 궁 내부의 회의실을 봅니다.</p>
-                  <div class="actions"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Au+Lac+Charner+87+Ho+Tung+Mau+Ho+Chi+Minh&amp;destination=Independence+Palace+135+Nam+Ky+Khoi+Nghia+Ho+Chi+Minh&amp;travelmode=walking&amp;waypoints=Ben+Thanh+Market+Ho+Chi+Minh">오전 도보 길찾기</a><a href="https://dinhdoclap.gov.vn/en/visiting-hours/">통일궁 관람 안내</a><a href="https://vietnam.travel/things-to-do/7-must-see-attractions-hcmc/">베트남 관광청 소개</a></div>
+                  <p>통일궁의 옛 회의실을 보고 벤탄 쪽으로 내려옵니다. 11시 무렵 시장에서 기념품을 보고 나오면 모모 스파와 점심 식당까지 걸어서 이동할 수 있습니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Independence+Palace+Ho+Chi+Minh+City&amp;destination=Momo+Spa+Massage+Nails+227+Le+Thanh+Ton+Ho+Chi+Minh+City&amp;travelmode=walking&amp;waypoints=Ben+Thanh+Market+Ho+Chi+Minh+City">통일궁에서 시장을 거쳐 스파까지</a><a href="https://dinhdoclap.gov.vn/en/visiting-hours/">통일궁 관람 안내</a></div>
                 </div>
               </details>
             </li>
-            <li data-places="miu-miu">
+            <li data-places="momo">
               <details class="trip-step" name="trip-day-2">
                 <summary class="trip-step-trigger">
                   <span class="trip-clock"><time datetime="2026-12-14T11:45:00+07:00">11:45</time></span>
-                  <span class="trip-step-title">미우미우 2호점에서 머리와 목 및 어깨 30분</span>
+                  <span class="trip-step-title">벤탄시장 옆 모모 스파</span>
                 </summary>
                 <div class="trip-step-body">
-                  <p>2B Chu Mạnh Trinh의 미우미우 2호점은 짧은 코스가 있어 관광 사이에 들르기 좋습니다. 머리와 목 및 어깨 위주로 30분을 받습니다. 공식 메뉴 기준 1인 300,000동입니다.</p>
-                  <div class="actions"><a href="./spas.html#booking-miumiu">이 시간으로 예약</a><a href="./spas.html#miumiu">미우미우 2호점과 예약</a><a href="https://miumiuspa.com/feature-12/dich-vu-nhanh">30분 코스 메뉴</a></div>
+                  <p>227 Lê Thánh Tôn의 모모 스파에서 짧은 헤드스파를 받고 점심으로 갑니다. 미우미우를 이미 예약했다면 그 예약을 기준으로 출발 시각을 잡습니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Momo+Spa+Massage+Nails+227+Le+Thanh+Ton+Ho+Chi+Minh+City">지도와 사진</a><a href="./spas.html#booking-momo">모모 스파 예약 문의</a><a href="./spas.html#booking-miumiu">기존 미우미우 예약 정보</a><a href="https://www.instagram.com/hcm_mohaji/p/DRwJMyjErvD/">스파 소개 게시물</a></div>
                 </div>
               </details>
             </li>
@@ -419,15 +453,15 @@
                 </div>
               </details>
             </li>
-            <li data-places="hoa-tuc">
+            <li data-places="pizza-le-thanh-ton">
               <details class="trip-step" name="trip-day-2">
                 <summary class="trip-step-trigger">
                   <span class="trip-clock"><time datetime="2026-12-14T18:50:00+07:00">18:50</time></span>
-                  <span class="trip-step-title">호아뚝에서 저녁</span>
+                  <span class="trip-step-title">피자 포피스 레탄톤점에서 저녁</span>
                 </summary>
                 <div class="trip-step-body">
-                  <p>74/7 Hai Bà Trưng 안뜰에 있는 미쉐린 가이드 식당입니다. 자몽과 새우 샐러드나 잎에 싸서 구운 소고기를 나눠 먹고 꾸인뉴로 걸어갑니다. 채식 저녁을 원하면 Hum Central을 고릅니다.</p>
-                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Hoa+Tuc+74+7+Hai+Ba+Trung+Ho+Chi+Minh">호아뚝 지도</a><a href="https://hoatuc.com/">공식 예약</a><a href="https://guide.michelin.com/vn/en/ho-chi-minh/ho-chi-minh_2978179/restaurant/hoa-tuc">미쉐린 가이드</a><a href="https://hum-dining.vn/dat-ban-tai-hum-central/">Hum Central 예약</a></div>
+                  <p>8/15 Lê Thánh Tôn 지점에서 부라타 피자를 나눠 먹습니다. 배편과 귀환 이동 시간을 보고 저녁 예약 시각에 여유를 둡니다. 베트남 가정식이 당기면 가까운 호아뚝으로 갑니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Pizza+4P%27s+8%2F15+Le+Thanh+Ton+Ho+Chi+Minh+City">지도와 사진</a><a href="https://pizza4ps.com/">피자 포피스 공식 예약</a><a href="https://hoatuc.com/">호아뚝 저녁 대안</a><a href="https://www.instagram.com/me_in_saigon/reel/C3hTJRry_ca/">추천 릴스</a></div>
                 </div>
               </details>
             </li>
@@ -447,7 +481,7 @@
         </div>
         <div class="book-panel trip-panel trip-fallback">
           <h3>오후 일정이 밀리거나 비가 오면</h3>
-          <p>17:10 배를 탈 날은 템플리프를 일찍 끝내고 16:50까지 부두에 도착합니다. 배 시간이 안 맞으면 1군에서 저녁을 먹고 2층 야경 버스를 탑니다. 비가 많이 오면 미술관과 우체국 안을 보고 강변은 생략합니다.</p>
+          <p>17:10 배를 탈 날은 템플리프를 일찍 끝내고 16:50까지 부두에 도착합니다. 배 시간이 안 맞으면 1군에서 저녁을 먹고 2층 야경 버스를 탑니다. 비가 많이 오면 미술관 관람과 오끼오를 여유 있게 즐긴 뒤 저녁 식당으로 이동합니다.</p>
           <div class="actions"><a href="https://city-sightseeing.com/en/156/saigon/3914/saigon-night-tour">2층 야경 버스 공식 안내</a><a href="https://www.instagram.com/p/DUkt3AxE74S/">야경 버스 릴스</a></div>
         </div>
         <details class="book-panel trip-panel trip-options">
@@ -458,9 +492,19 @@
       </section>
       <section class="trip-day" id="day-3" data-date="2026-12-15" aria-labelledby="day-3-title">
         <header class="trip-lead">
-          <h2 id="day-3-title">호텔에서 쉬고 호티끼에서 저녁</h2>
+          <h2 id="day-3-title">호텔 수영과 떤딘 및 다카오</h2>
           <p class="milestone">조식과 휴식 뒤 수영</p>
         </header>
+        <section class="book-panel trip-panel trip-photo-strip" aria-label="3일 차 방문지 사진">
+          <h3>방문지 사진</h3>
+          <div class="trip-photo-grid">
+            <figure>
+              <a class="photo-link" href="./assets/places/tan-dinh.webp"><img src="./assets/places/tan-dinh.webp" alt="떤딘 핑크성당" loading="lazy" decoding="async"></a>
+              <figcaption>떤딘 핑크성당</figcaption>
+            </figure>
+          </div>
+          <div class="actions"><a href="https://www.instagram.com/reel/C-MY34qOj2l/">콩카페 발코니 영상</a><a href="https://gemcenter.com.vn/dining">GEM 카페 사진</a></div>
+        </section>
         <div class="book-panel trip-panel trip-schedule">
           <ol class="trip-steps">
             <li data-places="hotel">
@@ -497,15 +541,15 @@
                 </div>
               </details>
             </li>
-            <li data-places="me-healing">
+            <li data-places="swan">
               <details class="trip-step" name="trip-day-3">
                 <summary class="trip-step-trigger">
                   <span class="trip-clock"><time datetime="2026-12-15T11:00:00+07:00">11:00</time></span>
-                  <span class="trip-step-title">메 힐링에서 허브 샴푸와 두피 45분</span>
+                  <span class="trip-step-title">스완 스파에서 두피 관리</span>
                 </summary>
                 <div class="trip-step-body">
-                  <p>허브 샴푸와 두피 관리를 하는 베트남식 헤드 스파입니다. 31 Nguyễn Văn Thủ의 떤딘 지점에서 두 사람이 같은 시각에 시작하도록 요청합니다. 기본 코스는 1인 199,000동부터입니다.</p>
-                  <div class="actions"><a href="./spas.html#booking-me-healing">이 시간으로 예약</a><a href="./spas.html#me-healing">메 힐링 메뉴와 예약</a></div>
+                  <p>181A Điện Biên Phủ의 스완 스파에서 샴푸와 두피 코스를 받습니다. 두 사람을 같이 받고 싶으면 예약할 때 동시 시작과 커플룸을 물어봅니다. 메 힐링을 이미 예약했다면 기존 예약을 기준으로 이동합니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Swan+Spa+Wellness+181A+Dien+Bien+Phu+Ho+Chi+Minh+City">지도와 사진</a><a href="./spas.html#booking-swan">스완 스파 예약 문의</a><a href="./spas.html#booking-me-healing">기존 메 힐링 예약 정보</a><a href="https://www.instagram.com/me_in_saigon/p/DgUTGzvE3d5/">스완 스파가 나온 게시물</a></div>
                 </div>
               </details>
             </li>
@@ -533,39 +577,27 @@
                 </div>
               </details>
             </li>
-            <li data-places="war-museum">
+            <li data-places="gem">
               <details class="trip-step" name="trip-day-3">
                 <summary class="trip-step-trigger">
-                  <span class="trip-clock"><time datetime="2026-12-15T14:55:00+07:00">14:55</time></span>
-                  <span class="trip-step-title">전쟁박물관</span>
+                  <span class="trip-clock"><time datetime="2026-12-15T15:00:00+07:00">15:00</time></span>
+                  <span class="trip-step-title">GEM 카페에서 크리스마스 사진</span>
                 </summary>
                 <div class="trip-step-body">
-                  <p>전쟁박물관은 베트남전 당시의 보도사진과 유물을 전시하는 곳입니다. 콩카페에서 나와 28 Võ Văn Tần으로 이동합니다. 시간이 밀리면 카페를 짧게 보고 박물관 관람 시간을 확보합니다.</p>
-                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=War+Remnants+Museum+28+Vo+Van+Tan+Ho+Chi+Minh">전쟁박물관 지도</a><a href="./places.html#war-remnants">전시와 관람 안내</a></div>
+                  <p>8 Nguyễn Bỉnh Khiêm의 GEM Center 로비 카페입니다. 떤딘에서 다카오 쪽으로 이동하며 시즌 장식을 보고 쉽니다. 앞서 콩카페에서 커피를 마셨다면 여기서는 사진과 디저트만 즐겨도 됩니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=GEM+Cafe+8+Nguyen+Binh+Khiem+Ho+Chi+Minh+City">지도와 사진</a><a href="https://gemcenter.com.vn/dining">공식 카페 사진</a><a href="https://www.instagram.com/me_in_saigon/p/DgUTGzvE3d5/">미인사이공 시즌 카페 모음</a></div>
                 </div>
               </details>
             </li>
-            <li data-places="ho-thi-ky-food">
+            <li data-places="quan-nem">
               <details class="trip-step" name="trip-day-3">
                 <summary class="trip-step-trigger">
-                  <span class="trip-clock"><time datetime="2026-12-15T17:30:00+07:00">17:30</time></span>
-                  <span class="trip-step-title">호티끼에서 저녁</span>
+                  <span class="trip-clock"><time datetime="2026-12-15T17:45:00+07:00">17:45</time></span>
+                  <span class="trip-step-title">꽌 넴에서 분짜와 넴</span>
                 </summary>
                 <div class="trip-step-body">
-                  <p>호티끼 꽃시장과 붙어 있는 길거리 음식 골목입니다. 꼬치와 반미를 나눠 먹고 단 게 당기면 캄보디아식 쩨를 맛봅니다.</p>
-                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ho+Thi+Ky+Street+Food+Market+Ho+Chi+Minh">호티끼 먹거리 골목</a><a href="https://www.youtube.com/watch?v=Q5IcAFaeCMw">호티끼 야시장 브이로그</a><a href="https://visithcmc.vn/vi/thien-duong-am-thuc-duong-pho-tai-sai-gon/">호치민 관광청 먹거리 소개</a></div>
-                </div>
-              </details>
-            </li>
-            <li data-places="ho-thi-ky-flower">
-              <details class="trip-step" name="trip-day-3">
-                <summary class="trip-step-trigger">
-                  <span class="trip-clock"><time datetime="2026-12-15T18:30:00+07:00">18:30</time></span>
-                  <span class="trip-step-title">저녁 먹고 호티끼 꽃시장 산책</span>
-                </summary>
-                <div class="trip-step-body">
-                  <p>달랏 등에서 들어온 꽃을 도매와 소매로 파는 시장입니다. 저녁을 먹은 골목에서 이어 걸으며 꽃가게를 둘러봅니다. 비가 많이 오면 사이공센터에서 저녁과 쇼핑을 묶습니다.</p>
-                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ho+Thi+Ky+Flower+Market+Ho+Chi+Minh">꽃시장 지도</a><a href="https://visithcmc.vn/listing/shopping/the-unique-markets-in-the-city-you-should-not-miss/">호치민 관광청 시장 소개</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Saigon+Centre+65+Le+Loi+Ho+Chi+Minh">사이공센터 지도</a></div>
+                  <p>15E Nguyễn Thị Minh Khai에서 숯불 돼지고기 분짜에 바삭한 넴을 곁들입니다. 다카오에서 저녁까지 가까운 구간으로 잇고 마사지숍으로 갈 때 Grab을 한 번 탑니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Quan+Nem+15E+Nguyen+Thi+Minh+Khai+Ho+Chi+Minh+City">지도와 사진</a><a href="https://www.instagram.com/me_in_saigon/reel/C3hTJRry_ca/">메뉴 추천 릴스</a></div>
                 </div>
               </details>
             </li>
@@ -576,7 +608,7 @@
                   <span class="trip-step-title">깟목 스파에서 발 60분</span>
                 </summary>
                 <div class="trip-step-body">
-                  <p>깟목은 발 마사지와 오일 전신 코스가 있는 스파입니다. 호티끼에서 그랩으로 63 Trần Đình Xu까지 이동해 발 60분을 받습니다. 1인 350,000동입니다. 마지막 접수는 20:30입니다.</p>
+                  <p>깟목은 발 마사지와 오일 전신 코스가 있는 스파입니다. 저녁 식당에서 Grab으로 63 Trần Đình Xu까지 이동해 발 60분을 받습니다. 1인 350,000동입니다. 마지막 접수는 20:30입니다.</p>
                   <div class="actions"><a href="./spas.html#booking-cat-moc">이 시간으로 예약</a><a href="./spas.html#cat-moc">깟목 스파 메뉴와 예약</a></div>
                 </div>
               </details>
@@ -584,24 +616,42 @@
           </ol>
         </div>
         <details class="book-panel trip-panel trip-options">
-          <summary>콩카페 대신 갈 곳</summary>
-          <p>인더슬리즘은 3/5 Hoàng Sa의 저택 카페입니다. 다바오 콘셉트는 전쟁박물관 근처 18 Tú Xương에 있습니다. 투득의 Noọng Ơi는 강을 건너야 하므로 도심 일정에서 시간이 충분할 때 들릅니다.</p>
-          <div class="actions"><a href="https://www.instagram.com/p/DgU9ZfyzXsm/">인더슬리즘 연말 장식</a><a href="https://www.instagram.com/p/DAPsqfDvfzx/">다바오 콘셉트 릴스</a><a href="https://www.instagram.com/p/DgGczZOTF1n/">Noọng Ơi 정원 카페 릴스</a></div>
+          <summary>호티끼에서 야시장 저녁을 먹고 싶으면</summary>
+          <p>꽌 넴 대신 호티끼 먹거리 골목과 바로 옆 꽃시장을 한 번에 보고 깟목 스파로 이동합니다.</p>
+          <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ho+Thi+Ky+Flower+Market+Ho+Chi+Minh+City">호티끼 지도와 사진</a><a href="./places.html#travel-sources">야시장 방문 영상</a></div>
         </details>
       </section>
       <section class="trip-day" id="day-4" data-date="2026-12-16" aria-labelledby="day-4-title">
         <header class="trip-lead">
-          <h2 id="day-4-title">인민위원회 청사와 1군 산책</h2>
-          <p class="milestone">10:30 청사 광장 사진 및 오후 마사지</p>
-          <p>조식 후 1군 도보 코스를 돌고 같은 숙소에서 마지막 밤을 보냅니다. VN402 온라인 체크인은 현지 09:25에 열립니다.</p>
+          <h2 id="day-4-title">인민위원회 청사와 타오디엔</h2>
+          <p class="milestone">오전 1군 도보 및 오후 타오디엔 한 번 왕복</p>
+          <p>조식 후 1군 도보 코스를 돌고 점심부터 타오디엔에서 보냅니다. 저녁 뒤 같은 숙소로 돌아와 짐을 쌉니다. VN402 온라인 체크인은 현지 09:25에 열립니다.</p>
         </header>
+        <section class="book-panel trip-panel trip-photo-strip" aria-label="4일 차 방문지 사진">
+          <h3>방문지 사진</h3>
+          <div class="trip-photo-grid">
+            <figure>
+              <a class="photo-link" href="./assets/places/city-hall.webp"><img src="./assets/places/city-hall.webp" alt="인민위원회 청사" loading="lazy" decoding="async"></a>
+              <figcaption>인민위원회 청사</figcaption>
+            </figure>
+            <figure>
+              <a class="photo-link" href="./assets/places/opera-house.webp"><img src="./assets/places/opera-house.webp" alt="사이공 오페라하우스" loading="lazy" decoding="async"></a>
+              <figcaption>사이공 오페라하우스</figcaption>
+            </figure>
+            <figure>
+              <a class="photo-link" href="./assets/places/post-office.webp"><img src="./assets/places/post-office.webp" alt="중앙우체국 내부" loading="lazy" decoding="async"></a>
+              <figcaption>중앙우체국 내부</figcaption>
+            </figure>
+          </div>
+          <div class="actions"><a href="https://www.discoversaigon.vn/en/events/x-y-visible-unseen-chillala">칠랄라 전시 사진</a><a href="https://www.instagram.com/me_in_saigon/p/DgZfQGUE0rN/">덴다우 정원 사진</a><a href="https://spabar.vn/en/about-thao-dien/">스파 바 내부 사진</a></div>
+        </section>
         <div class="book-panel trip-panel trip-schedule">
           <div class="actions"><a href="./flights.html#return-checkin">귀국편 체크인과 좌석</a></div>
           <ol class="trip-steps">
             <li data-places="city-hall">
               <details class="trip-step" name="trip-day-4">
                 <summary class="trip-step-trigger">
-                  <span class="trip-clock"><time datetime="2026-12-16T10:30:00+07:00">10:30</time></span>
+                  <span class="trip-clock"><time datetime="2026-12-16T09:45:00+07:00">09:45</time></span>
                   <span class="trip-step-title">호치민 인민위원회 청사 (필수)</span>
                 </summary>
                 <div class="trip-step-body">
@@ -613,7 +663,7 @@
             <li data-places="opera post-office book-street">
               <details class="trip-step" name="trip-day-4">
                 <summary class="trip-step-trigger">
-                  <span class="trip-clock"><time datetime="2026-12-16T11:00:00+07:00">11:00</time></span>
+                  <span class="trip-clock"><time datetime="2026-12-16T10:10:00+07:00">10:10</time></span>
                   <span class="trip-step-title">오페라하우스와 중앙우체국 및 책거리</span>
                 </summary>
                 <div class="trip-step-body">
@@ -622,70 +672,70 @@
                 </div>
               </details>
             </li>
-            <li data-places="secret-garden">
+            <li data-places="quan-bui">
               <details class="trip-step" name="trip-day-4">
                 <summary class="trip-step-trigger">
-                  <span class="trip-clock"><time datetime="2026-12-16T12:15:00+07:00">12:15</time></span>
-                  <span class="trip-step-title">시크릿 가든에서 점심</span>
+                  <span class="trip-clock"><time datetime="2026-12-16T12:10:00+07:00">12:10</time></span>
+                  <span class="trip-step-title">꽌부이 가든에서 점심</span>
                 </summary>
                 <div class="trip-step-body">
-                  <p>158 Pasteur 골목의 옥상 식당입니다. 둘이 밥과 베트남 가정식 반찬을 나눠 먹기 좋습니다. 건물 안쪽 계단으로 올라갑니다.</p>
-                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Secret+Garden+158+Pasteur+Ho+Chi+Minh">시크릿 가든 지도</a><a href="https://secretgardensaigon.com/">식당 안내와 예약</a></div>
+                  <p>오전 산책을 마치면 55A Ngô Quang Huy까지 Grab으로 한 번 이동합니다. 두 계정이 소개한 꽌부이 가든에서 베트남 가정식을 먹습니다. 이 일정은 55A 지점 기준입니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Nguyen+Van+Binh+Book+Street+Ho+Chi+Minh+City&amp;destination=Quan+Bui+Garden+55A+Ngo+Quang+Huy+Ho+Chi+Minh+City&amp;travelmode=driving">책거리에서 점심 식당까지</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Quan+Bui+Garden+55A+Ngo+Quang+Huy+Ho+Chi+Minh+City">지도와 사진</a><a href="https://www.instagram.com/me_in_saigon/reel/C3hTJRry_ca/">점심 추천 릴스</a></div>
                 </div>
               </details>
             </li>
-            <li data-places="workshop">
+            <li data-places="chillala">
               <details class="trip-step" name="trip-day-4">
                 <summary class="trip-step-trigger">
-                  <span class="trip-clock"><time datetime="2026-12-16T13:30:00+07:00">13:30</time></span>
-                  <span class="trip-step-title">더 워크숍 커피</span>
+                  <span class="trip-clock"><time datetime="2026-12-16T13:20:00+07:00">13:20</time></span>
+                  <span class="trip-step-title">칠랄라 하우스 오브 아트</span>
                 </summary>
                 <div class="trip-step-body">
-                  <p>27 Ngô Đức Kế의 스페셜티 커피숍입니다. 점심을 먹고 숙소 쪽으로 걸어 내려가는 길에 들릅니다. 원두 향을 느끼고 싶으면 필터 커피를 고릅니다.</p>
-                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Workshop+Coffee+27+Ngo+Duc+Ke+Ho+Chi+Minh">더 워크숍 커피 지도</a><a href="https://www.vietnamairlines.com/vn/en/plan-book/travel/travel-guide/coffee-district-1">1군 카페 소개</a></div>
+                  <p>75 Xuân Thủy의 전시 공간입니다. 12월 27일까지 안내된 X&lt;&gt;Y 전시를 보고 가까운 카페 쪽으로 이동합니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=CHILLALA+House+of+Art+75+Xuan+Thuy+Ho+Chi+Minh+City">지도와 사진</a><a href="https://www.discoversaigon.vn/en/events/x-y-visible-unseen-chillala">전시 안내와 사진</a><a href="https://www.instagram.com/me_in_saigon/p/DgUTGzvE3d5/">전시 공간 소개 게시물</a></div>
                 </div>
               </details>
             </li>
-            <li data-places="hotel-spa">
+            <li data-places="den-dau">
               <details class="trip-step" name="trip-day-4">
                 <summary class="trip-step-trigger">
-                  <span class="trip-clock"><time datetime="2026-12-16T14:30:00+07:00">14:30</time></span>
-                  <span class="trip-step-title">오 락 샤르네 호텔 스파 (선택)</span>
+                  <span class="trip-clock"><time datetime="2026-12-16T14:15:00+07:00">14:15</time></span>
+                  <span class="trip-step-title">02 Commons와 덴다우 카페</span>
                 </summary>
                 <div class="trip-step-body">
-                  <p>같은 호텔에 묵는다면 숙소에서 전신 코스를 받고 쉬기 좋습니다. 프런트에 두 사람 동시 시작과 코스 및 총액을 문의합니다. 두피 위주로 받고 싶으면 가까운 버스리 참파카에 연락합니다.</p>
-                  <div class="actions"><a href="./spas.html#booking-charner">프런트 문의 문구</a><a href="./spas.html#charner-spa">호텔 스파 안내</a><a href="https://birthree.com/">버스리 참파카 공식 예약</a></div>
+                  <p>2 Trần Ngọc Diện에서 편집숍을 구경하고 같은 단지의 정원 카페 덴다우에 앉습니다. 진한 커피와 마들렌이 추천 메뉴입니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=CHILLALA+House+of+Art+75+Xuan+Thuy+Ho+Chi+Minh+City&amp;destination=02+Commons+2+Tran+Ngoc+Dien+Ho+Chi+Minh+City&amp;travelmode=walking">칠랄라에서 02 Commons까지</a><a href="https://www.instagram.com/me_in_saigon/p/DgZfQGUE0rN/">덴다우 사진</a><a href="https://www.instagram.com/me_in_saigon/reel/DgZXo7Nz40K/">쇼핑 공간 릴스</a></div>
                 </div>
               </details>
             </li>
-            <li data-places="quynh">
+            <li data-places="spa-bar">
               <details class="trip-step" name="trip-day-4">
                 <summary class="trip-step-trigger">
-                  <span class="trip-clock"><time datetime="2026-12-16T17:00:00+07:00">17:00</time></span>
-                  <span class="trip-step-title">꾸인뉴 137 발 마사지 (선택)</span>
+                  <span class="trip-clock"><time datetime="2026-12-16T15:45:00+07:00">15:45</time></span>
+                  <span class="trip-step-title">정원형 스파 바에서 전신 마사지</span>
                 </summary>
                 <div class="trip-step-body">
-                  <p>도보 일정 뒤 발 60분을 더 받고 싶으면 함응이점으로 갑니다. 일찍 저녁을 먹고 싶으면 이 코스는 건너뛰어도 됩니다.</p>
-                  <div class="actions"><a href="./spas.html#booking-quynh-last">이 시간으로 예약</a><a href="./spas.html#quynh-nhu">꾸인뉴 137과 지도</a></div>
+                  <p>28 Thảo Điền의 정원과 연못을 바라보는 타오디엔 스파입니다. 둘이 60분 전신 코스를 받은 뒤 저녁 식당으로 갑니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Spa+Bar+28+Thao+Dien+Ho+Chi+Minh+City">지도와 사진</a><a href="./spas.html#booking-spa-bar">스파 바 예약 문의</a><a href="https://spabar.vn/en/about-thao-dien/">정원과 마사지룸 사진</a></div>
                 </div>
               </details>
             </li>
-            <li data-places="nhu-lan">
+            <li data-places="zao">
               <details class="trip-step" name="trip-day-4">
                 <summary class="trip-step-trigger">
-                  <span class="trip-clock"><time datetime="2026-12-16T18:15:00+07:00">18:15</time></span>
-                  <span class="trip-step-title">느란에서 반미 저녁</span>
+                  <span class="trip-clock"><time datetime="2026-12-16T18:00:00+07:00">18:00</time></span>
+                  <span class="trip-step-title">Zao Saigon에서 이른 저녁</span>
                 </summary>
                 <div class="trip-step-body">
-                  <p>함응이 거리 50번지에서 반미를 골라 포장합니다. 숙소로 돌아가는 길에 있어 저녁 뒤 여유 있게 짐을 쌀 수 있습니다.</p>
-                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Banh+Mi+Nhu+Lan+50+Ham+Nghi+Ho+Chi+Minh">느란 반미 지도</a><a href="https://nhulan.vn/lien-he.html">느란 지점 안내</a></div>
+                  <p>수요일 저녁 영업 시작에 맞춰 18:00에 81 Quốc Hương에서 베트남 퓨전 요리를 나눠 먹습니다. 저녁을 마치면 Grab으로 호텔에 돌아가 공항 차량과 짐을 준비합니다.</p>
+                  <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Zao+Saigon+81+Quoc+Huong+Ho+Chi+Minh+City">지도와 사진</a><a href="https://www.zao.com.vn/english">공식 메뉴와 예약</a><a href="https://www.instagram.com/me_in_saigon/reel/Dgb9xS2zeWD/">식당 분위기 릴스</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=ZAO+Saigon+81+Quoc+Huong+Ho+Chi+Minh+City&amp;destination=Au+Lac+Charner+87+Ho+Tung+Mau+Ho+Chi+Minh+City&amp;travelmode=driving">저녁 식당에서 숙소로</a></div>
                 </div>
               </details>
             </li>
             <li>
               <details class="trip-step" name="trip-day-4">
                 <summary class="trip-step-trigger">
-                  <span class="trip-clock"><time datetime="2026-12-16T19:30:00+07:00">19:30</time></span>
+                  <span class="trip-clock"><time datetime="2026-12-16T20:15:00+07:00">20:15</time></span>
                   <span class="trip-step-title">공항 차량과 짐 준비</span>
                 </summary>
                 <div class="trip-step-body">
@@ -696,6 +746,11 @@
             </li>
           </ol>
         </div>
+        <details class="book-panel trip-panel trip-options">
+          <summary>타오디엔 대신 도심에서 쉬고 싶으면</summary>
+          <p>청사와 책거리를 둘러본 뒤 시크릿 가든이나 더 워크숍에 들릅니다. 이미 도심 마사지를 예약했다면 기존 예약을 쓰고 일찍 숙소로 돌아옵니다.</p>
+          <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Secret+Garden+158+Pasteur+Ho+Chi+Minh+City">시크릿 가든 지도</a><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Workshop+Coffee+27+Ngo+Duc+Ke+Ho+Chi+Minh+City">더 워크숍 지도</a><a href="./spas.html#booking-charner">호텔 스파 예약 안내</a><a href="./spas.html#booking-quynh-last">꾸인뉴 발 마사지 예약 안내</a></div>
+        </details>
       </section>
       <section class="trip-day" id="day-5" data-date="2026-12-17" aria-labelledby="day-5-title">
         <header class="trip-lead">
@@ -703,6 +758,15 @@
           <p class="milestone">05:30에 출발해 호치민 T2에 06:25까지 도착</p>
           <p>출발은 베트남 시각이고 인천 도착은 한국 시각입니다. 시내 마사지는 전날 저녁까지 받습니다.</p>
         </header>
+        <section class="book-panel trip-panel trip-photo-strip" aria-label="5일 차 방문지 사진">
+          <h3>방문지 사진</h3>
+          <div class="trip-photo-grid">
+            <figure>
+              <a class="photo-link" href="./assets/places/sgn-t2.webp"><img src="./assets/places/sgn-t2.webp" alt="떤선녓공항 국제선 T2" loading="lazy" decoding="async"></a>
+              <figcaption>떤선녓공항 국제선 T2</figcaption>
+            </figure>
+          </div>
+        </section>
         <div class="book-panel trip-panel trip-schedule">
           <ol class="trip-steps">
             <li>
@@ -770,7 +834,7 @@
       <aside id="transport" class="trip-help" aria-labelledby="help-title">
         <div class="book-panel trip-panel">
           <h2 id="help-title">현지 이동과 긴급 연락</h2>
-          <p>1군 중심부는 도보로 잇고 떤딘과 호티끼는 GrabCar로 이동합니다.</p>
+          <p>1군 중심부는 걸어서 잇습니다. 떤딘과 타오디엔으로 넘어갈 때는 GrabCar를 이용합니다.</p>
           <div class="actions">
             <a href="https://www.grab.com/global/airport-rides/tan-son-nhat-international-airport/">공항 Grab 승차 안내</a>
             <a href="./flights.html#airport-bus">인천공항 버스 안내</a>
@@ -786,9 +850,30 @@
           </details>
         </div>
       </aside>
+      <details class="destination-credits">
+        <summary>방문지 사진 출처</summary>
+        <ul>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_City_Hall,_2023_(01).jpg">인민위원회 청사 / Bahnfrend</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> / 크기 및 형식 변경</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Tan_Son_Nhat_International_Terminal_(08.2026).jpg">떤선녓공항 국제선 T2 / Hwi.padam</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> / 크기 및 형식 변경</li>
+          <li><a href="./places.html#place-photo-credits">나머지 방문지의 사진 출처</a></li>
+        </ul>
+      </details>
       <p class="data-note">항공편은 예약 화면에서 확인합니다. 버스와 워터버스는 운수사 시간표를 확인하세요.</p>
     </div>
   </main>
+  <dialog class="photo-dialog" id="photo-viewer" aria-labelledby="photo-title">
+    <div class="photo-toolbar">
+      <h2 id="photo-title"></h2>
+      <form method="dialog"><button class="button" type="submit" autofocus>닫기</button></form>
+    </div>
+    <img alt="">
+    <div class="photo-navigation" hidden>
+      <button type="button" class="button" data-photo-prev>이전 사진</button>
+      <span class="meta" data-photo-count aria-live="polite"></span>
+      <button type="button" class="button" data-photo-next>다음 사진</button>
+    </div>
+    <a class="text-link original-photo">사진 파일 열기</a>
+  </dialog>
   <footer class="footer">
     <div class="shell footer-inner">
       <p>호치민 여행 가이드 <span class="meta">/ 베트남</span></p>

@@ -33,6 +33,19 @@ const places = {
   "ho-thi-ky-food": ["호티끼 먹거리 골목", "식사", 106.677311, 10.766196, "Ho Thi Ky Street Food Market"],
   "ho-thi-ky-flower": ["호티끼 꽃시장", "관광", 106.677800, 10.767200, "Ho Thi Ky Flower Market"],
   "cat-moc": ["깟목 스파", "마사지", 106.690290, 10.760919, "Cat Moc Spa 63 Tran Dinh Xu"],
+  "pho-sol": ["포 솔", "식사", 106.705065, 10.771714, "Pho SOL 27 Hai Trieu"],
+  "octo": ["옥토 타파스", "식사", 106.703641, 10.772370, "Octo Tapas Restobar 75 Ho Tung Mau"],
+  "katinat": ["카티낫 박당점", "카페", 106.706936, 10.775005, "Katinat Ben Bach Dang 10B Ton Duc Thang"],
+  "momo": ["모모 스파", "마사지", 106.696490, 10.772340, "Momo Spa Massage Nails 227 Le Thanh Ton"],
+  "pizza-le-thanh-ton": ["피자 포피스 레탄톤점", "식사", 106.705108, 10.781847, "Pizza 4P's 8/15 Le Thanh Ton"],
+  "swan": ["스완 스파", "마사지", 106.694368, 10.786824, "Swan Spa Wellness 181A Dien Bien Phu"],
+  "gem": ["GEM 카페", "카페", 106.702043, 10.790250, "GEM Cafe 8 Nguyen Binh Khiem"],
+  "quan-nem": ["꽌 넴", "식사", 106.700860, 10.785831, "Quan Nem 15E Nguyen Thi Minh Khai"],
+  "quan-bui": ["꽌부이 가든", "식사", 106.735699, 10.805192, "Quan Bui Garden 55A Ngo Quang Huy"],
+  "chillala": ["칠랄라 하우스 오브 아트", "관광", 106.734285, 10.803936, "Chillala House of Art 75 Xuan Thuy"],
+  "den-dau": ["02 Commons와 덴다우 카페", "카페", 106.738787, 10.802706, "Den Dau Cafe 2 Tran Ngoc Dien"],
+  "spa-bar": ["스파 바 타오디엔점", "마사지", 106.737618, 10.805786, "Spa Bar 28 Thao Dien"],
+  "zao": ["Zao Saigon", "식사", 106.730674, 10.807609, "Zao Saigon 81 Quoc Huong"],
 };
 
 const placeColors = {

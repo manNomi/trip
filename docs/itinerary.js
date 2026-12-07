@@ -1,4 +1,4 @@
-import { mountTripMap } from "./itinerary-map.js?v=3";
+import { mountTripMap } from "./itinerary-map.js?v=4";
 
 const screens = Array.from(document.querySelectorAll(".trip-day"));
 const dateLinks = Array.from(document.querySelectorAll(".trip-dates a"));
