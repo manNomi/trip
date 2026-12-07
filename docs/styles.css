@@ -93,6 +93,8 @@ time, .money { font-variant-numeric: tabular-nums; }
 .destination-copy .text-link { font-size: 13px; }
 .travel-media-group + .travel-media-group { margin-top: 24px; }
 .travel-media-group h3 { margin-bottom: 12px; }
+.creator-list { display: grid; gap: 10px; padding-inline-start: 20px; }
+.creator-list a { color: var(--forest); }
 .travel-video { color: var(--ink); text-decoration: none; }
 .travel-video:hover { border-color: var(--forest); }
 .travel-video .cover { aspect-ratio: 16 / 9; }
