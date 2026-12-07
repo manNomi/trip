@@ -1,4 +1,4 @@
-import { mountTripMap } from "./itinerary-map.js?v=2";
+import { mountTripMap } from "./itinerary-map.js?v=3";
 
 const screens = Array.from(document.querySelectorAll(".trip-day"));
 const dateLinks = Array.from(document.querySelectorAll(".trip-dates a"));
@@ -17,19 +17,6 @@ function showSchedule() {
 
   for (const screen of screens) {
     screen.hidden = screen !== active;
-    const label = screen.querySelector("[data-next-label]");
-    if (!label) continue;
-    label.hidden = true;
-    const planned = Array.from(screen.querySelectorAll("[data-next]"));
-    for (const step of planned) step.removeAttribute("aria-current");
-    if (screen === dateScreen && screen === active) {
-      const next = planned.find(step => new Date(step.querySelector("time").dateTime) >= now);
-      if (next) {
-        next.setAttribute("aria-current", "step");
-        label.textContent = "다음 일정 " + next.querySelector("time").textContent + " " + next.querySelector(".trip-step-title").textContent;
-        label.hidden = false;
-      }
-    }
   }
 
   tripMap.show(active);

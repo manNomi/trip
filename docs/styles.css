@@ -163,7 +163,7 @@ time, .money { font-variant-numeric: tabular-nums; }
 .itinerary-page .shell { max-width: 780px; }
 .itinerary-page .page-intro { padding-block: clamp(20px, 4vw, 48px) 14px; }
 .itinerary-layout { padding-bottom: 44px; overflow-wrap: anywhere; }
-.trip-dates { position: sticky; top: 73px; z-index: 2; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 5px; padding-block: 8px; background: var(--paper); }
+.trip-dates { position: sticky; top: 73px; z-index: 2; display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 5px; padding-block: 8px; background: var(--paper); }
 .trip-dates .chip { padding-inline: 3px; font-size: clamp(11px, 2.7vw, 15px); white-space: nowrap; }
 .trip-dates .chip[aria-current] { color: var(--white); background: var(--forest); border-color: var(--forest); }
 .trip-day, .trip-help { scroll-margin-top: 46px; }
@@ -225,7 +225,6 @@ time, .money { font-variant-numeric: tabular-nums; }
 .trip-step-body .actions a { border: 1px solid var(--rule); background: var(--white); }
 .trip-clock { width: fit-content; padding: 2px 5px; color: var(--forest); font-weight: 750; font-variant-numeric: tabular-nums; }
 .trip-clock small { display: block; font-size: 11px; font-weight: 600; }
-.trip-steps [aria-current="step"] .trip-clock { border-radius: 6px; color: var(--white); background: var(--forest); }
 .trip-address { font-weight: 700; user-select: all; }
 .trip-help summary, .trip-options summary { font-weight: 700; }
 #checklist-progress { margin-left: 4px; }
